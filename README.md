@@ -56,10 +56,10 @@ python3 -m http.server 8080
 
 ## Publicação
 
-O site é publicado pelo **GitHub Pages** a partir do branch `gh-pages`, no domínio próprio **silveirajulio.com.br** (definido no arquivo `CNAME`, que deve existir em todos os branches publicados). Para atualizar, envie as alterações para esse branch:
+O site é publicado pelo **GitHub Pages** a partir do branch principal, `master`, no domínio próprio **silveirajulio.com.br** (definido no arquivo `CNAME`, que deve permanecer na raiz do branch). Para atualizar, envie as alterações para esse branch:
 
 ```bash
-git push origin HEAD:gh-pages
+git push origin HEAD:master
 ```
 
 Ao alterar `css/style.css` ou `js/main.js`, atualize o parâmetro `?v=` nos links do `index.html` para que os navegadores não usem a versão antiga em cache.
