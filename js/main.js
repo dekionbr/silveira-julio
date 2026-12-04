@@ -309,6 +309,69 @@
     Promise.all([fonts, new Promise((r) => setTimeout(r, 1250))]).then(start);
   }
 
+  /* ---------- Artigos do Medium (data/medium-posts.json, gerado por GitHub Action) ---------- */
+  const postsSection = $("#artigos");
+  if (postsSection && window.fetch) {
+    const POSTS_MAX = 6;
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    };
+    const fmtDate = (iso) => {
+      const d = new Date(iso);
+      if (isNaN(d)) return "";
+      return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(/\./g, "");
+    };
+    const safeUrl = (u) => (/^https:\/\//.test(u || "") ? u : null);
+    fetch("data/medium-posts.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const posts = data && Array.isArray(data.posts) ? data.posts.filter((p) => p.title && safeUrl(p.link)) : [];
+        if (!posts.length) return;
+        const grid = $("#postsGrid");
+        posts.slice(0, POSTS_MAX).forEach((p) => {
+          const card = el("a", "cert post fade-up");
+          card.href = p.link; card.target = "_blank"; card.rel = "noopener";
+          card.setAttribute("aria-label", `${p.title} (abre no Medium)`);
+          const media = el("div", "post__media");
+          if (safeUrl(p.image)) {
+            const img = el("img");
+            img.src = p.image; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+            img.width = 640; img.height = 360;
+            media.append(img);
+          } else {
+            media.classList.add("post__media--empty");
+            media.textContent = "M";
+            media.setAttribute("aria-hidden", "true");
+          }
+          const body = el("div", "post__body");
+          const top = el("div", "cert__top");
+          top.append(
+            el("span", "cert__issuer", `Medium${p.readingMinutes ? ` · ${p.readingMinutes} min` : ""}`),
+            el("span", "cert__date", fmtDate(p.date))
+          );
+          body.append(top, el("h3", "cert__title", p.title));
+          if (p.summary) body.append(el("p", "post__summary", p.summary));
+          if (Array.isArray(p.tags) && p.tags.length) {
+            const ul = el("ul", "cert__tags");
+            p.tags.slice(0, 3).forEach((t) => ul.append(el("li", null, t)));
+            body.append(ul);
+          }
+          body.append(el("span", "cert__link", "Ler no Medium ↗"));
+          card.append(media, body);
+          grid.append(card);
+          io.observe(card);
+        });
+        const profile = $("#postsProfile");
+        if (profile && safeUrl(data.profile)) profile.href = data.profile;
+        postsSection.hidden = false;
+        $$("[data-nav-posts]").forEach((a) => (a.hidden = false));
+      })
+      .catch(() => { /* sem posts: a seção continua oculta */ });
+  }
+
   /* ---------- Ano ---------- */
   $("#year").textContent = new Date().getFullYear();
 })();

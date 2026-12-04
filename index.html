@@ -114,7 +114,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026120404">
+  <link rel="stylesheet" href="css/style.css?v=2026120405">
   <noscript><style>.intro{display:none}body.is-loading{overflow:auto}.header,.hero__meta,.hero__sub,.fade-up,.wa-float{opacity:1!important;transform:none!important;pointer-events:auto!important}</style></noscript>
 </head>
 <body class="is-loading">
@@ -140,7 +140,8 @@
       <a href="#depoimentos"><em>05</em> Depoimentos</a>
       <a href="#formacao"><em>06</em> Formação</a>
       <a href="#certificacoes"><em>07</em> Certificações</a>
-      <a href="#contato"><em>08</em> Contato</a>
+      <a href="#artigos" data-nav-posts hidden><em>08</em> Artigos</a>
+      <a href="#contato"><em>09</em> Contato</a>
     </nav>
     <div class="header__actions">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
@@ -946,11 +947,32 @@
       </div>
     </section>
 
+    <!-- ============ ARTIGOS (MEDIUM) ============ -->
+    <section class="section posts" id="artigos" hidden>
+      <header class="section__head">
+        <span class="section__num">08</span>
+        <span class="section__rule"></span>
+        <span class="section__name">Artigos</span>
+      </header>
+
+      <div class="posts__intro">
+        <h2 class="section__title posts__title">Ideias e aprendizados, <em>por escrito</em>.</h2>
+        <p class="posts__lead">Artigos que publico no Medium sobre backend, arquitetura e carreira. O resumo está aqui; o texto completo, no Medium.</p>
+      </div>
+
+      <div class="posts__grid" id="postsGrid" aria-live="polite"></div>
+
+      <div class="certs__more posts__more">
+        <span>Todos os artigos:</span>
+        <a href="https://medium.com/" id="postsProfile" target="_blank" rel="noopener">Perfil no Medium ↗</a>
+      </div>
+    </section>
+
     <!-- ============ CONTATO ============ -->
     <section class="contact" id="contato">
       <div class="contact__glow" aria-hidden="true"></div>
       <header class="section__head">
-        <span class="section__num">08</span>
+        <span class="section__num">09</span>
         <span class="section__rule"></span>
         <span class="section__name">Contato</span>
       </header>
@@ -990,6 +1012,6 @@
     <span class="wa-float__label">Fale comigo</span>
   </a>
 
-  <script src="js/main.js?v=2026120402"></script>
+  <script src="js/main.js?v=2026120403"></script>
 </body>
 </html>

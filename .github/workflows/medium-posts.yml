@@ -1,0 +1,43 @@
+name: Atualizar posts do Medium
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # todo dia, 06:17 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - scripts/medium-feed.mjs
+      - .github/workflows/medium-posts.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: medium-posts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerar data/medium-posts.json a partir do RSS
+        env:
+          MEDIUM_USER: ${{ vars.MEDIUM_USER || 'MEDIUM_USER_AQUI' }}
+        run: node scripts/medium-feed.mjs
+      - name: Publicar se mudou
+        run: |
+          if git diff --quiet -- data/medium-posts.json; then
+            echo "Nada novo no Medium."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/medium-posts.json
+          git commit -m "Atualiza posts do Medium"
+          git pull --rebase origin master
+          git push origin HEAD:master
