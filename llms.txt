@@ -1,0 +1,23 @@
+# Julio Silveira
+
+> Julio Silveira (Julio Cesar D. da Silveira Jr.) é Backend Engineer no Rio de Janeiro, com mais de 20 anos de experiência em .NET (C#), Node.js (TypeScript), Python e Go. Cria APIs e microsserviços para sistemas financeiros de alta criticidade, com integração a TEF e PIX, e conhece os protocolos ABECS, ISO 8583 e PIX (BACEN).
+
+## Perfil
+- [Site e portfólio](https://silveirajulio.com.br/): experiência, competências, projetos, depoimentos, formação, certificações e contato.
+- [Currículo em PDF](https://silveirajulio.com.br/assets/julio-silveira-cv.pdf)
+
+## Experiência recente
+- Etalent (jul/2026 até hoje): desenvolvedor fullstack .NET e Angular em soluções de gestão comportamental.
+- Stone (set/2021 a mar/2026): desenvolvedor .NET sênior em meios de captura; desenvolvimento do AutoTEF, API REST de pagamentos embarcados em .NET 8, com comunicação com pinpads pelo protocolo ABECS 2.12.
+- Órama, Grupo Fulllab, CMCorp, Grupo J3/Clickbus e Oficina Interativa, desde 2006.
+
+## Formação
+- Bacharelado em Sistemas de Informação, Universidade Castelo Branco (2011–2017).
+- Técnico em Informática, ETESC/FAETEC (2002–2006).
+- 49 certificados de cursos, entre eles a formação Desenvolvedor .NET Erudito (Alura).
+
+## Contato
+- E-mail: jsilveira.dev@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/julio-silveira-dev/)
+- [GitHub](https://github.com/dekionbr)
+- [YouTube](https://www.youtube.com/@JulioSilveiraDev)

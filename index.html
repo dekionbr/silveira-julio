@@ -28,6 +28,8 @@
   <title>Julio Silveira — Backend Engineer</title>
   <meta name="description" content="Julio Silveira — Backend Engineer com mais de 20 anos de experiência em .NET (C#), Node.js, Python e Go, APIs, microsserviços e sistemas de pagamento.">
   <meta name="theme-color" content="#060c1a">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Julio Silveira">
   <meta property="og:title" content="Julio Silveira — Backend Engineer">
   <meta property="og:description" content="APIs, microsserviços e sistemas financeiros de alta criticidade: pagamentos, TEF e PIX.">
   <meta property="og:type" content="website">
@@ -40,28 +42,61 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://silveirajulio.com.br/">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a1530'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%237fb0ff'>JS</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a1530'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%237fb0ff'>JS</text></svg>">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+  <link rel="manifest" href="site.webmanifest">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Julio Silveira",
-    "alternateName": "Julio Cesar D. da Silveira Jr.",
-    "url": "https://silveirajulio.com.br/",
-    "jobTitle": "Backend Engineer",
-    "description": "Backend Engineer com mais de 20 anos de experiência em .NET (C#), Node.js, Python e Go, APIs, microsserviços e sistemas de pagamento.",
-    "email": "mailto:jsilveira.dev@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Rio de Janeiro",
-      "addressRegion": "RJ",
-      "addressCountry": "BR"
-    },
-    "knowsAbout": [".NET", "C#", "Node.js", "Python", "Go", "APIs", "Microsserviços", "Sistemas de pagamento", "TEF", "PIX"],
-    "sameAs": [
-      "https://www.linkedin.com/in/julio-silveira-dev/",
-      "https://github.com/dekionbr",
-      "https://www.youtube.com/@JulioSilveiraDev"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://silveirajulio.com.br/#website",
+        "url": "https://silveirajulio.com.br/",
+        "name": "Julio Silveira",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://silveirajulio.com.br/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://silveirajulio.com.br/#profile",
+        "url": "https://silveirajulio.com.br/",
+        "name": "Julio Silveira — Backend Engineer",
+        "inLanguage": "pt-BR",
+        "dateModified": "2026-12-04",
+        "isPartOf": { "@id": "https://silveirajulio.com.br/#website" },
+        "mainEntity": { "@id": "https://silveirajulio.com.br/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://silveirajulio.com.br/#person",
+        "name": "Julio Silveira",
+        "alternateName": "Julio Cesar D. da Silveira Jr.",
+        "url": "https://silveirajulio.com.br/",
+        "image": "https://silveirajulio.com.br/assets/og-image.jpg",
+        "jobTitle": "Backend Engineer",
+        "description": "Backend Engineer com mais de 20 anos de experiência em .NET (C#), Node.js, Python e Go, APIs, microsserviços e sistemas de pagamento.",
+        "email": "mailto:jsilveira.dev@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rio de Janeiro",
+          "addressRegion": "RJ",
+          "addressCountry": "BR"
+        },
+        "worksFor": { "@type": "Organization", "name": "Etalent", "url": "https://etalent.com.br/" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Universidade Castelo Branco" },
+          { "@type": "EducationalOrganization", "name": "ETESC — Escola Técnica Estadual Santa Cruz (FAETEC)" }
+        ],
+        "knowsLanguage": ["pt-BR", "en"],
+        "knowsAbout": [".NET", "C#", "ASP.NET Core", "Angular", "Node.js", "TypeScript", "Python", "Go", "APIs REST", "Microsserviços", "DDD", "Clean Architecture", "Sistemas de pagamento", "TEF", "PIX", "ABECS", "ISO 8583"],
+        "sameAs": [
+          "https://www.linkedin.com/in/julio-silveira-dev/",
+          "https://github.com/dekionbr",
+          "https://www.youtube.com/@JulioSilveiraDev",
+          "https://cursos.alura.com.br/user/silveira-julio"
+        ]
+      }
     ]
   }
   </script>
@@ -79,7 +114,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026120403">
+  <link rel="stylesheet" href="css/style.css?v=2026120404">
+  <noscript><style>.intro{display:none}body.is-loading{overflow:auto}.header,.hero__meta,.hero__sub,.fade-up,.wa-float{opacity:1!important;transform:none!important;pointer-events:auto!important}</style></noscript>
 </head>
 <body class="is-loading">
   <!-- Google Tag Manager (noscript) -->
@@ -183,19 +219,19 @@
 
       <div class="stats">
         <div class="stat fade-up">
-          <span class="stat__num" data-count="20" data-suffix="+">0</span>
+          <span class="stat__num" data-count="20" data-suffix="+">20+</span>
           <span class="stat__label">anos de experiência</span>
         </div>
         <div class="stat fade-up">
-          <span class="stat__num" data-count="7">0</span>
+          <span class="stat__num" data-count="7">7</span>
           <span class="stat__label">empresas de diferentes segmentos</span>
         </div>
         <div class="stat fade-up">
-          <span class="stat__num" data-count="4" data-suffix="+">0</span>
+          <span class="stat__num" data-count="4" data-suffix="+">4+</span>
           <span class="stat__label">anos em meios de pagamento</span>
         </div>
         <div class="stat fade-up">
-          <span class="stat__num" data-count="7">0</span>
+          <span class="stat__num" data-count="7">7</span>
           <span class="stat__label">projetos em destaque</span>
         </div>
       </div>
@@ -361,7 +397,7 @@
 
       <div class="work__preview" id="workPreview" aria-hidden="true">
         <span class="work__preview-tag" id="workPreviewTag"></span>
-        <span class="work__preview-logo" id="workPreviewLogo" hidden><img src="" alt=""></span>
+        <span class="work__preview-logo" id="workPreviewLogo" hidden><img alt=""></span>
         <span class="work__preview-title" id="workPreviewTitle"></span>
       </div>
 
