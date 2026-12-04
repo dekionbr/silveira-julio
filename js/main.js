@@ -309,10 +309,14 @@
     Promise.all([fonts, new Promise((r) => setTimeout(r, 1250))]).then(start);
   }
 
-  /* ---------- Artigos do Medium (data/medium-posts.json, gerado por GitHub Action) ---------- */
+  /* ---------- Artigos do Medium ----------
+     1º: feed ao vivo (RSS do Medium convertido em JSON pelo rss2json, pois o Medium não libera CORS).
+     2º, se falhar: data/medium-posts.json, gerado diariamente pela GitHub Action (reserva). */
   const postsSection = $("#artigos");
   if (postsSection && window.fetch) {
     const POSTS_MAX = 6;
+    const SUMMARY_LEN = 220;
+    const mediumUser = postsSection.dataset.mediumUser;
     const el = (tag, cls, text) => {
       const n = document.createElement(tag);
       if (cls) n.className = cls;
@@ -325,50 +329,94 @@
       return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(/\./g, "");
     };
     const safeUrl = (u) => (/^https:\/\//.test(u || "") ? u : null);
-    fetch("data/medium-posts.json", { cache: "no-cache" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        const posts = data && Array.isArray(data.posts) ? data.posts.filter((p) => p.title && safeUrl(p.link)) : [];
-        if (!posts.length) return;
-        const grid = $("#postsGrid");
-        posts.slice(0, POSTS_MAX).forEach((p) => {
-          const card = el("a", "cert post fade-up");
-          card.href = p.link; card.target = "_blank"; card.rel = "noopener";
-          card.setAttribute("aria-label", `${p.title} (abre no Medium)`);
-          const media = el("div", "post__media");
-          if (safeUrl(p.image)) {
-            const img = el("img");
-            img.src = p.image; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
-            img.width = 640; img.height = 360;
-            media.append(img);
-          } else {
-            media.classList.add("post__media--empty");
-            media.textContent = "M";
-            media.setAttribute("aria-hidden", "true");
-          }
-          const body = el("div", "post__body");
-          const top = el("div", "cert__top");
-          top.append(
-            el("span", "cert__issuer", `Medium${p.readingMinutes ? ` · ${p.readingMinutes} min` : ""}`),
-            el("span", "cert__date", fmtDate(p.date))
-          );
-          body.append(top, el("h3", "cert__title", p.title));
-          if (p.summary) body.append(el("p", "post__summary", p.summary));
-          if (Array.isArray(p.tags) && p.tags.length) {
-            const ul = el("ul", "cert__tags");
-            p.tags.slice(0, 3).forEach((t) => ul.append(el("li", null, t)));
-            body.append(ul);
-          }
-          body.append(el("span", "cert__link", "Ler no Medium ↗"));
-          card.append(media, body);
-          grid.append(card);
-          io.observe(card);
-        });
-        const profile = $("#postsProfile");
-        if (profile && safeUrl(data.profile)) profile.href = data.profile;
-        postsSection.hidden = false;
-        $$("[data-nav-posts]").forEach((a) => (a.hidden = false));
-      })
+    const isPixel = (u) => /\/_\/stat\?|stat\?event=/.test(u || "");
+    const summarize = (text) => {
+      if (text.length <= SUMMARY_LEN) return text;
+      const cut = text.slice(0, SUMMARY_LEN);
+      return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,.;:—-]+$/, "") + "…";
+    };
+    const fetchJson = (url, ms) => {
+      const ctrl = window.AbortController ? new AbortController() : null;
+      const timer = ctrl && setTimeout(() => ctrl.abort(), ms);
+      return fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+        .finally(() => timer && clearTimeout(timer));
+    };
+
+    // Converte a resposta do rss2json no mesmo formato do JSON da Action.
+    const fromLive = (data) => {
+      if (!data || data.status !== "ok" || !Array.isArray(data.items)) throw new Error("feed inválido");
+      const posts = data.items.map((it) => {
+        const doc = new DOMParser().parseFromString(it.content || it.description || "", "text/html");
+        const firstImg = [...doc.querySelectorAll("img")].map((i) => i.getAttribute("src")).find((s) => s && !isPixel(s));
+        doc.querySelectorAll("figure, h1, h2, h3, h4, pre, blockquote, img").forEach((n) => n.remove());
+        const text = (doc.body.textContent || "").replace(/\s+/g, " ").trim();
+        const thumb = isPixel(it.thumbnail) ? null : it.thumbnail;
+        return {
+          title: it.title,
+          link: (it.link || "").split("?")[0],
+          date: it.pubDate ? it.pubDate.replace(" ", "T") + "Z" : null,
+          summary: summarize(text),
+          image: thumb || firstImg || null,
+          readingMinutes: Math.max(1, Math.round(text.split(" ").length / 220)),
+          tags: (it.categories || []).slice(0, 4),
+        };
+      });
+      return { profile: `https://medium.com/@${mediumUser}`, posts };
+    };
+
+    const render = (data) => {
+      const posts = data && Array.isArray(data.posts) ? data.posts.filter((p) => p.title && safeUrl(p.link)) : [];
+      if (!posts.length) throw new Error("sem posts");
+      const grid = $("#postsGrid");
+      grid.textContent = "";
+      grid.dataset.count = String(Math.min(posts.length, POSTS_MAX));
+      posts.slice(0, POSTS_MAX).forEach((p) => {
+        const card = el("a", "cert post fade-up");
+        card.href = p.link; card.target = "_blank"; card.rel = "noopener";
+        card.setAttribute("aria-label", `${p.title} (abre no Medium)`);
+        const media = el("div", "post__media");
+        if (safeUrl(p.image)) {
+          const img = el("img");
+          img.src = p.image; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+          img.width = 640; img.height = 360;
+          media.append(img);
+        } else {
+          media.classList.add("post__media--empty");
+          media.textContent = "M";
+          media.setAttribute("aria-hidden", "true");
+        }
+        const body = el("div", "post__body");
+        const top = el("div", "cert__top");
+        top.append(
+          el("span", "cert__issuer", `Medium${p.readingMinutes ? ` · ${p.readingMinutes} min` : ""}`),
+          el("span", "cert__date", fmtDate(p.date))
+        );
+        body.append(top, el("h3", "cert__title", p.title));
+        if (p.summary) body.append(el("p", "post__summary", p.summary));
+        if (Array.isArray(p.tags) && p.tags.length) {
+          const ul = el("ul", "cert__tags");
+          p.tags.slice(0, 3).forEach((t) => ul.append(el("li", null, t)));
+          body.append(ul);
+        }
+        body.append(el("span", "cert__link", "Ler no Medium ↗"));
+        card.append(media, body);
+        grid.append(card);
+        io.observe(card);
+      });
+      const profile = $("#postsProfile");
+      if (profile && safeUrl(data.profile)) profile.href = data.profile;
+      postsSection.hidden = false;
+      $$("[data-nav-posts]").forEach((a) => (a.hidden = false));
+    };
+
+    const feed = `https://medium.com/feed/@${encodeURIComponent(mediumUser || "")}`;
+    const live = mediumUser
+      ? fetchJson(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}`, 5000).then(fromLive)
+      : Promise.reject(new Error("sem usuário"));
+    live
+      .then(render)
+      .catch(() => fetchJson("data/medium-posts.json", 5000).then(render))
       .catch(() => { /* sem posts: a seção continua oculta */ });
   }
 

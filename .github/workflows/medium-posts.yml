@@ -27,7 +27,7 @@ jobs:
           node-version: 22
       - name: Gerar data/medium-posts.json a partir do RSS
         env:
-          MEDIUM_USER: ${{ vars.MEDIUM_USER || 'MEDIUM_USER_AQUI' }}
+          MEDIUM_USER: ${{ vars.MEDIUM_USER || 'silveirajulio' }}
         run: node scripts/medium-feed.mjs
       - name: Publicar se mudou
         run: |
