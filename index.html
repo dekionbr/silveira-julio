@@ -64,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026120401">
+  <link rel="stylesheet" href="css/style.css?v=2026120402">
 </head>
 <body class="is-loading">
   <!-- Google Tag Manager (noscript) -->
@@ -552,8 +552,8 @@
       <div class="certs__intro">
         <h2 class="section__title certs__title">Estudo contínuo, <em>comprovado</em>.</h2>
         <dl class="certs__stats">
-          <div class="fade-up"><dt>15</dt><dd>certificados</dd></div>
-          <div class="fade-up"><dt>203h+</dt><dd>de carga horária</dd></div>
+          <div class="fade-up"><dt>49</dt><dd>certificados</dd></div>
+          <div class="fade-up"><dt>597h+</dt><dd>de carga horária</dd></div>
           <div class="fade-up"><dt>2008</dt><dd>aprendendo desde</dd></div>
         </dl>
       </div>
@@ -591,80 +591,299 @@
         </article>
       </div>
 
-      <div class="certs__grid">
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/f8d32308-19d0-4429-bca2-4a9ce41c6d2e" target="_blank" rel="noopener">
+      <div class="certs__filter" role="toolbar" aria-label="Filtrar certificados por área">
+          <button type="button" class="certs__chip" data-filter="rel" aria-pressed="true">Mais relevantes <span>9</span></button>
+          <button type="button" class="certs__chip" data-filter="backend" aria-pressed="false">Back-end <span>22</span></button>
+          <button type="button" class="certs__chip" data-filter="frontend" aria-pressed="false">Front-end <span>6</span></button>
+          <button type="button" class="certs__chip" data-filter="dotnet" aria-pressed="false">C# / .NET <span>18</span></button>
+          <button type="button" class="certs__chip" data-filter="java" aria-pressed="false">Java <span>5</span></button>
+          <button type="button" class="certs__chip" data-filter="mobile" aria-pressed="false">Mobile <span>4</span></button>
+          <button type="button" class="certs__chip" data-filter="dados" aria-pressed="false">Dados <span>7</span></button>
+          <button type="button" class="certs__chip" data-filter="devops" aria-pressed="false">DevOps &amp; Git <span>4</span></button>
+          <button type="button" class="certs__chip" data-filter="design" aria-pressed="false">Design <span>6</span></button>
+          <button type="button" class="certs__chip" data-filter="gestao" aria-pressed="false">Gestão <span>4</span></button>
+          <button type="button" class="certs__chip" data-filter="all" aria-pressed="false">Todos <span>47</span></button>
+      </div>
+
+      <div class="certs__grid" id="certsGrid" aria-live="polite">
+        <a class="cert" data-tags="java backend" href="https://cursos.alura.com.br/certificate/f8d32308-19d0-4429-bca2-4a9ce41c6d2e" target="_blank" rel="noopener">
           <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Mai 2018</span></div>
           <h3 class="cert__title">Java Exceções: aprenda a criar, lançar e controlar exceções</h3>
-          <p class="cert__meta">12 horas</p>
+          <p class="cert__meta">12 horas · Java</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/c91d748d-b306-4cfd-82ba-87a574ffaf91" target="_blank" rel="noopener">
+        <a class="cert" data-tags="java backend" href="https://cursos.alura.com.br/certificate/c91d748d-b306-4cfd-82ba-87a574ffaf91" target="_blank" rel="noopener">
           <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Mai 2018</span></div>
           <h3 class="cert__title">Java Polimorfismo: entenda herança e interfaces</h3>
-          <p class="cert__meta">16 horas</p>
+          <p class="cert__meta">16 horas · Java</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/2b0619b0-a906-4e00-929f-a904e42ae498" target="_blank" rel="noopener">
+        <a class="cert" data-tags="java backend" href="https://cursos.alura.com.br/certificate/71560d31-e5cc-45ee-b316-ad96cf174c2f" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Mai 2018</span></div>
+          <h3 class="cert__title">Java OO: entendendo a Orientação a Objetos</h3>
+          <p class="cert__meta">8 horas · Java</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="frontend devops" href="https://cursos.alura.com.br/certificate/2b0619b0-a906-4e00-929f-a904e42ae498" target="_blank" rel="noopener">
           <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Mai 2018</span></div>
           <h3 class="cert__title">Gulp: automação de tarefas front-end</h3>
-          <p class="cert__meta">10 horas</p>
+          <p class="cert__meta">10 horas · Front-end</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/0319be2d-1fe4-420e-8694-372d90925e70" target="_blank" rel="noopener">
-          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
-          <h3 class="cert__title">Docker: criando containers sem dor de cabeça</h3>
-          <p class="cert__meta">10 horas</p>
+        <a class="cert" data-tags="java backend" href="https://cursos.alura.com.br/certificate/8f985af7-1aa2-4c29-b82b-4b4865160e6d" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Mai 2018</span></div>
+          <h3 class="cert__title">Java JRE e JDK: compile e execute o seu programa</h3>
+          <p class="cert__meta">8 horas · Java</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/7d4509ca-e035-4847-8f73-bbfb1275f19a" target="_blank" rel="noopener">
-          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Dez 2016</span></div>
-          <h3 class="cert__title">Certificação PMP e CAPM parte 3: gerenciamento de escopo</h3>
-          <p class="cert__meta">5 horas</p>
+        <a class="cert" data-tags="frontend" href="https://cursos.alura.com.br/certificate/f5522b35-0ee6-43ea-b433-3d86e6b5a83b" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Abr 2018</span></div>
+          <h3 class="cert__title">Sass e Compass: descomplicando o CSS</h3>
+          <p class="cert__meta">8 horas · Front-end</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/cc8b6801-e140-4c2d-8906-df4b435918cf" target="_blank" rel="noopener">
-          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2016</span></div>
-          <h3 class="cert__title">Testes: TDD com C#</h3>
-          <p class="cert__meta">12 horas</p>
+        <a class="cert" data-tags="dotnet backend rel" href="https://cursos.alura.com.br/certificate/acf67a0b-a820-46d1-a7b1-17dcd011d14e" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Mar 2018</span></div>
+          <h3 class="cert__title">ASP.NET Core parte 1: crie uma aplicação MVC com EF Core e Bootstrap</h3>
+          <p class="cert__meta">14 horas · C# / .NET</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/c3ebadb9-1c2d-4895-9fa5-8c8765c58cd6" target="_blank" rel="noopener">
-          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2016</span></div>
-          <h3 class="cert__title">C# III: lidando com exceções, manipulando arquivos e listas</h3>
-          <p class="cert__meta">12 horas</p>
+        <a class="cert" data-tags="dotnet backend dados rel" href="https://cursos.alura.com.br/certificate/5e630595-5513-4b8a-835c-83dcc4a25a32" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Mar 2018</span></div>
+          <h3 class="cert__title">.NET e MongoDB parte 1: integre aplicações .NET</h3>
+          <p class="cert__meta">16 horas · C# / .NET</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/072acd78-5eb5-4076-84ce-e07b4a038b79" target="_blank" rel="noopener">
-          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2016</span></div>
-          <h3 class="cert__title">SOLID com C#: orientação a objetos com C#</h3>
+        <a class="cert" data-tags="dotnet backend" href="https://cursos.alura.com.br/certificate/76b4e187-5469-4ca2-9735-00da8572df94" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Nov 2017</span></div>
+          <h3 class="cert__title">ASP.NET: Razor</h3>
+          <p class="cert__meta">20 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend rel" href="https://cursos.alura.com.br/certificate/886c095a-6de5-44ea-a716-fc869190cb61" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Nov 2017</span></div>
+          <h3 class="cert__title">ASP.NET Core parte 2: melhorando sua webapp com validações e segurança</h3>
+          <p class="cert__meta">14 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="mobile dotnet" href="https://cursos.alura.com.br/certificate/5bfe19b3-e81d-4b01-bdec-63775b863067" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Nov 2017</span></div>
+          <h3 class="cert__title">Xamarin: criando aplicações mobile multiplataforma</h3>
+          <p class="cert__meta">6 horas · Mobile</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="backend" href="https://cursos.alura.com.br/certificate/b089aedf-f348-4fb9-886c-116b5ca874b3" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Nov 2017</span></div>
+          <h3 class="cert__title">Clojure: uma introdução via jogo</h3>
           <p class="cert__meta">8 horas</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/bd259a30-50da-4093-b0bd-676241ccefc6" target="_blank" rel="noopener">
+        <a class="cert" data-tags="mobile dotnet" href="https://cursos.alura.com.br/certificate/11f5db5b-c489-45d3-a373-cb3b15e18491" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Nov 2017</span></div>
+          <h3 class="cert__title">Xamarin parte 3: crie aplicativos mobile com Visual Studio</h3>
+          <p class="cert__meta">8 horas · Mobile</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="mobile dotnet" href="https://cursos.alura.com.br/certificate/ed4c2727-34d2-4a03-96c2-63d8e4e714b8" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Nov 2017</span></div>
+          <h3 class="cert__title">Xamarin parte 2: crie aplicativos mobile com Visual Studio</h3>
+          <p class="cert__meta">8 horas · Mobile</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="mobile dotnet" href="https://cursos.alura.com.br/certificate/a4bb4da0-59ee-4712-bc36-7b3099a55005" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Out 2017</span></div>
+          <h3 class="cert__title">Xamarin parte 1: crie aplicativos mobile com Visual Studio</h3>
+          <p class="cert__meta">7 horas · Mobile</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dados backend" href="https://cursos.alura.com.br/certificate/0521f299-9c88-420d-aa11-45f8117dd3ee" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Out 2017</span></div>
+          <h3 class="cert__title">MySQL I: iniciando suas consultas</h3>
+          <p class="cert__meta">8 horas · Dados</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend" href="https://cursos.alura.com.br/certificate/ec4a5966-e6d6-48ae-9876-a468ad738994" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Out 2017</span></div>
+          <h3 class="cert__title">C# II: orientação a objetos</h3>
+          <p class="cert__meta">12 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend" href="https://cursos.alura.com.br/certificate/de4e0241-714a-4c64-b69a-0e54030cf3a4" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">ASP.NET MVC 5: o framework pronto para a web</h3>
+          <p class="cert__meta">20 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dados backend" href="https://cursos.alura.com.br/certificate/86ab0d25-2683-4d5a-9b0e-58ebf24be737" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">MongoDB: uma alternativa aos bancos relacionais tradicionais</h3>
+          <p class="cert__meta">6 horas · Dados</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="frontend" href="https://cursos.alura.com.br/certificate/aa999ad7-db3e-478f-90f5-d959951d6384" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">JavaScript: conhecendo o browser e padrões de projeto</h3>
+          <p class="cert__meta">12 horas · Front-end</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend dados rel" href="https://cursos.alura.com.br/certificate/d77a384c-089f-4354-9906-e945f157c932" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">Entity Framework Core: banco de dados de forma eficiente</h3>
+          <p class="cert__meta">16 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="frontend" href="https://cursos.alura.com.br/certificate/552aa261-65d0-443b-a830-117875be336e" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">Angular 2: webapps ainda mais poderosas parte 2</h3>
+          <p class="cert__meta">18 horas · Front-end</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="devops rel" href="https://cursos.alura.com.br/certificate/0319be2d-1fe4-420e-8694-372d90925e70" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">Docker: criando containers sem dor de cabeça</h3>
+          <p class="cert__meta">10 horas · DevOps</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="frontend rel" href="https://cursos.alura.com.br/certificate/3ab01bfb-f114-4887-a048-df679ba8a06b" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">Angular 2: webapps ainda mais poderosas parte 1</h3>
+          <p class="cert__meta">18 horas · Front-end</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="devops" href="https://cursos.alura.com.br/certificate/3984222b-825b-4e17-997b-4ef7e66fb4df" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">Docker: criando containers sem dor de cabeça</h3>
+          <p class="cert__meta">8 horas · DevOps</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="gestao" href="https://cursos.alura.com.br/certificate/00a1b808-c6a4-4471-ad50-db9b9733f261" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">Relacionamento interpessoal: aprenda a lidar melhor com você e com o outro</h3>
+          <p class="cert__meta">10 horas · Gestão</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="java backend" href="https://cursos.alura.com.br/certificate/f0e7b7b5-aa67-4693-90d6-3bede8af2054" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">JMS e ActiveMQ: mensageria com Java</h3>
+          <p class="cert__meta">16 horas · Java</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="devops rel" href="https://cursos.alura.com.br/certificate/94885ae4-cd2d-476e-97dd-ef03083478d4" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">Git: controle e compartilhe seu código</h3>
+          <p class="cert__meta">16 horas · DevOps</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend" href="https://cursos.alura.com.br/certificate/cf16c427-21cb-4e8e-99d6-576cc4759ab2" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2017</span></div>
+          <h3 class="cert__title">C# I: fundamentos da linguagem</h3>
+          <p class="cert__meta">12 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="design" href="https://cursos.alura.com.br/certificate/4e328e3c-b561-499d-a3c5-16037f1a1f1d" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Ago 2017</span></div>
+          <h3 class="cert__title">Identidade Visual parte 2: criando um sistema visual e aplicações a partir de um logo</h3>
+          <p class="cert__meta">8 horas · Design</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="design" href="https://cursos.alura.com.br/certificate/8671b574-44de-486a-b60a-a4fcd6c60c6d" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Ago 2017</span></div>
+          <h3 class="cert__title">Illustrator: crie layouts para a web</h3>
+          <p class="cert__meta">8 horas · Design</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dados" href="https://cursos.alura.com.br/certificate/caa8fc07-07e8-4938-a470-4c5dcf37e1bb" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Jul 2017</span></div>
+          <h3 class="cert__title">Estatística I: entenda seus dados com R</h3>
+          <p class="cert__meta">8 horas · Dados</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="design" href="https://cursos.alura.com.br/certificate/21795c14-85d2-47a2-9f3f-6875ca30138a" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Jul 2017</span></div>
+          <h3 class="cert__title">Photoshop para web II: layouts avançados</h3>
+          <p class="cert__meta">20 horas · Design</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="design" href="https://cursos.alura.com.br/certificate/6925c90e-50fd-40e7-a0ac-3ce2e050f9d7" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Jul 2017</span></div>
+          <h3 class="cert__title">Photoshop para web I: crie suas páginas da web</h3>
+          <p class="cert__meta">20 horas · Design</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="design" href="https://cursos.alura.com.br/certificate/4801756e-4c05-4727-87fd-7a3aaf13f319" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Jul 2017</span></div>
+          <h3 class="cert__title">Identidade Visual parte 1: do briefing a um logo em vetor no Illustrator</h3>
+          <p class="cert__meta">13 horas · Design</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="design" href="https://cursos.alura.com.br/certificate/14d0a68c-5966-404c-9609-0467117fce74" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Jul 2017</span></div>
+          <h3 class="cert__title">Gestalt: aplicando princípios em um layout Photoshop</h3>
+          <p class="cert__meta">8 horas · Design</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend dados" href="https://cursos.alura.com.br/certificate/2c3ad28f-fe54-4ac5-8c01-7a056043a1a2" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Jul 2017</span></div>
+          <h3 class="cert__title">NHibernate: persistência de dados com C#</h3>
+          <p class="cert__meta">16 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="frontend" href="https://cursos.alura.com.br/certificate/b83ee034-8774-444b-9255-5e5057f60dd2" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Fev 2017</span></div>
+          <h3 class="cert__title">React parte 1: componentes reutilizáveis para sua webapp</h3>
+          <p class="cert__meta">10 horas · Front-end</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="gestao" href="https://cursos.alura.com.br/certificate/7d4509ca-e035-4847-8f73-bbfb1275f19a" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Dez 2016</span></div>
+          <h3 class="cert__title">Certificação PMP e CAPM parte 3: gerenciamento de escopo</h3>
+          <p class="cert__meta">5 horas · Gestão</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend" href="https://cursos.alura.com.br/certificate/c3ebadb9-1c2d-4895-9fa5-8c8765c58cd6" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2016</span></div>
+          <h3 class="cert__title">C# III: lidando com exceções, manipulando arquivos e listas</h3>
+          <p class="cert__meta">12 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend rel" href="https://cursos.alura.com.br/certificate/cc8b6801-e140-4c2d-8906-df4b435918cf" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2016</span></div>
+          <h3 class="cert__title">Testes: TDD com C#</h3>
+          <p class="cert__meta">12 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend rel" href="https://cursos.alura.com.br/certificate/072acd78-5eb5-4076-84ce-e07b4a038b79" target="_blank" rel="noopener">
+          <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2016</span></div>
+          <h3 class="cert__title">SOLID com C#: orientação a objetos com C#</h3>
+          <p class="cert__meta">8 horas · C# / .NET</p>
+          <span class="cert__link">Ver certificado ↗</span>
+        </a>
+        <a class="cert" data-tags="dotnet backend" href="https://cursos.alura.com.br/certificate/bd259a30-50da-4093-b0bd-676241ccefc6" target="_blank" rel="noopener">
           <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2016</span></div>
           <h3 class="cert__title">Design Patterns C# II: boas práticas de programação</h3>
-          <p class="cert__meta">24 horas</p>
+          <p class="cert__meta">24 horas · C# / .NET</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <a class="cert fade-up" href="https://cursos.alura.com.br/certificate/63a05c4e-9d88-43de-9e70-dc503c25cb9f" target="_blank" rel="noopener">
+        <a class="cert" data-tags="dotnet backend" href="https://cursos.alura.com.br/certificate/63a05c4e-9d88-43de-9e70-dc503c25cb9f" target="_blank" rel="noopener">
           <div class="cert__top"><span class="cert__issuer">Alura</span><span class="cert__date">Set 2016</span></div>
           <h3 class="cert__title">Design Patterns C# I: boas práticas de programação</h3>
-          <p class="cert__meta">20 horas</p>
+          <p class="cert__meta">20 horas · C# / .NET</p>
           <span class="cert__link">Ver certificado ↗</span>
         </a>
-        <div class="cert fade-up">
-          <div class="cert__top"><span class="cert__issuer">Compliance</span></div>
-          <h3 class="cert__title">PLD-FT — Prevenção da Lavagem de Dinheiro e do Financiamento ao Terrorismo</h3>
-        </div>
-        <div class="cert fade-up">
+        <div class="cert" data-tags="dados">
           <div class="cert__top"><span class="cert__issuer">Curso de Ecommerce</span><span class="cert__date">2011</span></div>
           <h3 class="cert__title">Google Analytics &amp; Web Analytics</h3>
-          <p class="cert__meta">Rio de Janeiro, RJ</p>
+          <p class="cert__meta">Dados</p>
         </div>
-        <div class="cert fade-up">
+        <div class="cert" data-tags="gestao">
           <div class="cert__top"><span class="cert__issuer">IDCE</span><span class="cert__date">2008</span></div>
           <h3 class="cert__title">Formação Executiva em TI</h3>
-          <p class="cert__meta">Rio de Janeiro, RJ</p>
+          <p class="cert__meta">Gestão</p>
+        </div>
+        <div class="cert" data-tags="gestao">
+          <div class="cert__top"><span class="cert__issuer">Compliance</span></div>
+          <h3 class="cert__title">PLD-FT — Prevenção da Lavagem de Dinheiro e do Financiamento ao Terrorismo</h3>
+          <p class="cert__meta">Gestão</p>
         </div>
       </div>
 
@@ -719,6 +938,6 @@
     <span class="wa-float__label">Fale comigo</span>
   </a>
 
-  <script src="js/main.js?v=2026111220"></script>
+  <script src="js/main.js?v=2026120401"></script>
 </body>
 </html>

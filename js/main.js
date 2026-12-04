@@ -241,6 +241,26 @@
     });
   });
 
+  /* ---------- Filtro de certificados ---------- */
+  const certChips = $$(".certs__chip");
+  const certCards = $$("#certsGrid .cert");
+  const applyCertFilter = (f) => {
+    certChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === f)));
+    let i = 0;
+    certCards.forEach((card) => {
+      const show = f === "all" || card.dataset.tags.split(" ").includes(f);
+      card.hidden = !show;
+      card.classList.toggle("is-shown", false);
+      if (show) {
+        void card.offsetWidth;
+        card.style.animationDelay = `${Math.min(i++, 8) * 0.04}s`;
+        card.classList.toggle("is-shown", true);
+      }
+    });
+  };
+  certChips.forEach((c) => c.addEventListener("click", () => applyCertFilter(c.dataset.filter)));
+  if (certChips.length) applyCertFilter("rel");
+
   /* ---------- Intro (no fim: depende de tudo acima já inicializado) ---------- */
   const start = () => {
     body.classList.remove("is-loading");
