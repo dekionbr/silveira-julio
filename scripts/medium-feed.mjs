@@ -32,6 +32,8 @@ const toText = (html) =>
 const summarize = (text) => {
   if (text.length <= SUMMARY_LEN) return text;
   const cut = text.slice(0, SUMMARY_LEN);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (end > 120) return cut.slice(0, end + 1);
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,.;:—-]+$/, "") + "…";
 };
 
