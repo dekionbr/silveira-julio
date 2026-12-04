@@ -16,8 +16,9 @@ Desenvolvido em **HTML, CSS e JavaScript puros**, sem frameworks, bibliotecas ou
 | 03 | Competências | Tecnologias, pagamentos e finanças, arquitetura e práticas |
 | 04 | Projetos | Projetos desenvolvidos e mantidos, incluindo o AutoTEF (Stone) e o app de vendas do Grupo Mateus |
 | 05 | Depoimentos | Recomendações de Claudia Mere (com tradução do inglês), Daniel Fontoura, Leonardo Gomes e George De Luca |
-| 06 | Formação & certificações | Formação acadêmica, certificações, palestras, idiomas e cursos |
-| 07 | Contato | E-mail, LinkedIn, GitHub, YouTube, WhatsApp e download do currículo em PDF |
+| 06 | Formação | Formação acadêmica, palestras e idiomas |
+| 07 | Certificações | 49 certificados com filtro por área e paginação |
+| 08 | Contato | E-mail, LinkedIn, GitHub, YouTube, WhatsApp e download do currículo em PDF |
 
 ## Recursos
 
