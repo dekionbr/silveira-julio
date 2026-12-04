@@ -241,25 +241,58 @@
     });
   });
 
-  /* ---------- Filtro de certificados ---------- */
+  /* ---------- Filtro + paginação de certificados ---------- */
   const certChips = $$(".certs__chip");
   const certCards = $$("#certsGrid .cert");
-  const applyCertFilter = (f) => {
-    certChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === f)));
+  const certPager = $("#certsPager");
+  const CERTS_PER_PAGE = 6;
+  let certFilter = "rel";
+  let certPage = 1;
+  const renderCerts = (scroll) => {
+    const list = certCards.filter((c) => certFilter === "all" || c.dataset.tags.split(" ").includes(certFilter));
+    const pages = Math.max(1, Math.ceil(list.length / CERTS_PER_PAGE));
+    certPage = Math.min(Math.max(1, certPage), pages);
+    const from = (certPage - 1) * CERTS_PER_PAGE;
+    const visible = new Set(list.slice(from, from + CERTS_PER_PAGE));
     let i = 0;
     certCards.forEach((card) => {
-      const show = f === "all" || card.dataset.tags.split(" ").includes(f);
+      const show = visible.has(card);
       card.hidden = !show;
       card.classList.toggle("is-shown", false);
       if (show) {
         void card.offsetWidth;
-        card.style.animationDelay = `${Math.min(i++, 8) * 0.04}s`;
+        card.style.animationDelay = `${i++ * 0.05}s`;
         card.classList.toggle("is-shown", true);
       }
     });
+    certChips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === certFilter)));
+    if (certPager) {
+      let html = "";
+      if (pages > 1) {
+        html += `<button type="button" class="certs__page certs__page--nav" data-page="${certPage - 1}" aria-label="Página anterior"${certPage === 1 ? " disabled" : ""}>←</button>`;
+        for (let n = 1; n <= pages; n++) {
+          html += `<button type="button" class="certs__page" data-page="${n}" aria-label="Página ${n}"${n === certPage ? ' aria-current="page"' : ""}>${n}</button>`;
+        }
+        html += `<button type="button" class="certs__page certs__page--nav" data-page="${certPage + 1}" aria-label="Próxima página"${certPage === pages ? " disabled" : ""}>→</button>`;
+        html += `<span class="certs__count">${from + 1}–${from + visible.size} de ${list.length}</span>`;
+      }
+      certPager.innerHTML = html;
+      certPager.hidden = pages <= 1;
+    }
+    if (scroll) {
+      const bar = $(".certs__filter");
+      const top = bar.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.6) bar.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
   };
-  certChips.forEach((c) => c.addEventListener("click", () => applyCertFilter(c.dataset.filter)));
-  if (certChips.length) applyCertFilter("rel");
+  certChips.forEach((c) => c.addEventListener("click", () => { certFilter = c.dataset.filter; certPage = 1; renderCerts(false); }));
+  if (certPager) certPager.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-page]");
+    if (!btn || btn.disabled) return;
+    certPage = Number(btn.dataset.page);
+    renderCerts(true);
+  });
+  if (certChips.length) renderCerts(false);
 
   /* ---------- Intro (no fim: depende de tudo acima já inicializado) ---------- */
   const start = () => {
