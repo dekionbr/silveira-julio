@@ -3,6 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Classificação de tráfego (humano x automatizado) para o GTM/GA4 -->
+  <script>
+    (function () {
+      var n = navigator, ua = (n.userAgent || "").toLowerCase(), r = [];
+      if (n.webdriver) r.push("webdriver");
+      if (/headless|phantomjs|slimerjs|puppeteer|playwright|selenium|lighthouse|bot|crawl|spider|scrap/.test(ua)) r.push("user_agent");
+      if (window.callPhantom || window._phantom || window.__nightmare || window.domAutomation || window.Cypress) r.push("automation_global");
+      if (n.languages && n.languages.length === 0) r.push("no_languages");
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        traffic_type: r.length ? "bot" : "human",
+        bot_signal: r.length ? r.join(",") : "none"
+      });
+    })();
+  </script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
