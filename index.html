@@ -3,12 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Classificação de tráfego (humano x automatizado) para o GTM/GA4 -->
+  <script>
+    (function () {
+      var n = navigator, ua = (n.userAgent || "").toLowerCase(), r = [];
+      if (n.webdriver) r.push("webdriver");
+      if (/headless|phantomjs|slimerjs|puppeteer|playwright|selenium|lighthouse|bot|crawl|spider|scrap/.test(ua)) r.push("user_agent");
+      if (window.callPhantom || window._phantom || window.__nightmare || window.domAutomation || window.Cypress) r.push("automation_global");
+      if (n.languages && n.languages.length === 0) r.push("no_languages");
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        traffic_type: r.length ? "bot" : "human",
+        bot_signal: r.length ? r.join(",") : "none"
+      });
+    })();
+  </script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-KS78XS83');</script>
+  })(window,document,'script','dataLayer','GTM-NZV2Q4D5');</script>
   <!-- End Google Tag Manager -->
   <title>Julio Silveira — Backend Engineer</title>
   <meta name="description" content="Julio Silveira — Backend Engineer com mais de 20 anos de experiência em .NET (C#), Node.js, Python e Go, APIs, microsserviços e sistemas de pagamento.">
@@ -68,7 +83,7 @@
 </head>
 <body class="is-loading">
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KS78XS83"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NZV2Q4D5"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
