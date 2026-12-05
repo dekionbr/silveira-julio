@@ -2,6 +2,15 @@
   "profile": "https://medium.com/@silveirajulio",
   "posts": [
     {
+      "title": "Eu programo a mesa da tirinha",
+      "link": "https://medium.com/@silveirajulio/eu-programo-a-mesa-da-tirinha-3bb3296ac7b8",
+      "date": "2026-12-05T14:54:01.000Z",
+      "summary": "O fit cultural parece a prova mais injusta da contratação de devs. Escrevo o código da etapa logo antes dele, a entrevista comportamental, e acho que é ali que o fit deixa de ser sorte.",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*H-pPsiabWk5a61AQEK9CCw.jpeg",
+      "readingMinutes": 5,
+      "tags": []
+    },
+    {
       "title": "Do currículo ao site no ar: como publiquei meu currículo interativo com Claude Code e GitHub Pages…",
       "link": "https://medium.com/@silveirajulio/do-curr%C3%ADculo-ao-site-no-ar-como-publiquei-meu-curr%C3%ADculo-interativo-com-claude-code-e-github-pages-8b8fe4c6f39d",
       "date": "2026-11-14T02:25:40.000Z",
