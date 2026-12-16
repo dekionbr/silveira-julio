@@ -2,6 +2,20 @@
   "profile": "https://medium.com/@silveirajulio",
   "posts": [
     {
+      "title": "Escovando bits: o que um pinpad me ensinou sobre software que não pode falhar",
+      "link": "https://medium.com/@silveirajulio/escovando-bits-o-que-um-pinpad-me-ensinou-sobre-software-que-n%C3%A3o-pode-falhar-52b73939cd8b",
+      "date": "2026-12-16T18:42:28.000Z",
+      "summary": "Era para ser só um almoço. Na mesa, o responsável pela segurança comentava com um colega dev que eles precisavam se reunir para discutir uma vulnerabilidade: num pinpad que se comunicava via Bluetooth, os dados do…",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*id9OWZXL3VbnyWM7vKt9Cw.png",
+      "readingMinutes": 7,
+      "tags": [
+        "payments",
+        "software-engineering",
+        "fintech",
+        "tecnologia"
+      ]
+    },
+    {
       "title": "Eu programo a mesa da tirinha",
       "link": "https://medium.com/@silveirajulio/eu-programo-a-mesa-da-tirinha-3bb3296ac7b8",
       "date": "2026-12-05T14:54:01.000Z",
