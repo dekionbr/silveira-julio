@@ -310,11 +310,13 @@
   }
 
   /* ---------- Artigos do Medium ----------
-     1º: feed ao vivo (RSS do Medium convertido em JSON pelo rss2json, pois o Medium não libera CORS).
-     2º, se falhar: data/medium-posts.json, gerado diariamente pela GitHub Action (reserva). */
+     Junta o feed ao vivo (RSS do Medium convertido em JSON pelo rss2json, pois o Medium não libera CORS)
+     com data/medium-posts.json (gerado pela GitHub Action, guarda também os posts antigos que saem do feed).
+     Se um falhar, usa o outro. O mais recente vira destaque; o resto entra na grade, com "Ver mais". */
   const postsSection = $("#artigos");
   if (postsSection && window.fetch) {
-    const POSTS_MAX = 6;
+    const POSTS_FIRST = 7; // destaque + 2 linhas de 3
+    const POSTS_STEP = 6;
     const SUMMARY_LEN = 220;
     const mediumUser = postsSection.dataset.mediumUser;
     const el = (tag, cls, text) => {
@@ -371,10 +373,11 @@
       const posts = data && Array.isArray(data.posts) ? data.posts.filter((p) => p.title && safeUrl(p.link)) : [];
       if (!posts.length) throw new Error("sem posts");
       const grid = $("#postsGrid");
+      const moreBtn = $("#postsMore");
       grid.textContent = "";
-      grid.dataset.count = String(Math.min(posts.length, POSTS_MAX));
-      posts.slice(0, POSTS_MAX).forEach((p) => {
-        const card = el("a", "cert post fade-up");
+      grid.dataset.total = String(posts.length);
+      const addCard = (p, i) => {
+        const card = el("a", `cert post fade-up${i === 0 ? " post--featured" : ""}`);
         card.href = p.link; card.target = "_blank"; card.rel = "noopener";
         card.setAttribute("aria-label", `${p.title} (abre no Medium)`);
         const media = el("div", "post__media");
@@ -405,7 +408,27 @@
         card.append(media, body);
         grid.append(card);
         io.observe(card);
-      });
+        return card;
+      };
+      let shown = 0;
+      const showMore = (n) => {
+        const batch = posts.slice(shown, shown + n);
+        const cards = batch.map((p, k) => addCard(p, shown + k));
+        shown += batch.length;
+        const rest = posts.length - shown;
+        if (moreBtn) {
+          moreBtn.hidden = rest <= 0;
+          moreBtn.textContent = `Ver mais artigos (${rest})`;
+        }
+        return cards;
+      };
+      showMore(POSTS_FIRST);
+      if (moreBtn) {
+        moreBtn.onclick = () => {
+          const cards = showMore(POSTS_STEP);
+          if (cards[0]) cards[0].focus({ preventScroll: true });
+        };
+      }
       const profile = $("#postsProfile");
       if (profile && safeUrl(data.profile)) profile.href = data.profile;
       postsSection.hidden = false;
@@ -416,10 +439,18 @@
     const live = mediumUser
       ? fetchJson(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}`, 5000).then(fromLive)
       : Promise.reject(new Error("sem usuário"));
-    live
-      .then(render)
-      .catch(() => fetchJson("data/medium-posts.json", 5000).then(render))
-      .catch(() => { /* sem posts: a seção continua oculta */ });
+    const backup = fetchJson("data/medium-posts.json", 5000);
+    Promise.allSettled([live, backup]).then(([a, b]) => {
+      const liveData = a.status === "fulfilled" ? a.value : null;
+      const backupData = b.status === "fulfilled" ? b.value : null;
+      const seen = new Set();
+      const posts = [...((liveData && liveData.posts) || []), ...((backupData && backupData.posts) || [])]
+        .filter((p) => p && p.link && !seen.has(p.link.split("?")[0]) && seen.add(p.link.split("?")[0]))
+        .sort((x, y) => (new Date(y.date) || 0) - (new Date(x.date) || 0));
+      try {
+        render({ profile: (liveData || backupData || {}).profile, posts });
+      } catch (e) { /* sem posts: a seção continua oculta */ }
+    });
   }
 
   /* ---------- Ano ---------- */

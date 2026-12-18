@@ -5,7 +5,8 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const USER = (process.env.MEDIUM_USER || "").replace(/^@/, "").trim();
 const OUT = new URL("../data/medium-posts.json", import.meta.url);
-const MAX_POSTS = 12;
+const MAX_POSTS = 10; // o feed do Medium traz só os 10 mais recentes
+const MAX_HISTORY = 100; // o JSON guarda os antigos que saem do feed
 const SUMMARY_LEN = 220;
 
 const decode = (s) =>
@@ -67,12 +68,18 @@ async function main() {
     if (!res.ok) throw new Error(`Feed respondeu ${res.status} em ${url}`);
     xml = await res.text();
   }
-  const posts = parse(xml);
-  if (!posts.length && !process.argv[2]) throw new Error("Feed sem posts; arquivo atual mantido.");
-  const data = { profile: USER ? `https://medium.com/@${USER}` : null, posts };
-  const json = JSON.stringify(data, null, 2) + "\n";
+  const fresh = parse(xml);
+  if (!fresh.length && !process.argv[2]) throw new Error("Feed sem posts; arquivo atual mantido.");
   let old = "";
   try { old = await readFile(OUT, "utf8"); } catch { /* primeiro uso */ }
+  let previous = [];
+  try { previous = JSON.parse(old).posts || []; } catch { /* arquivo vazio ou inválido */ }
+  const seen = new Set(fresh.map((p) => p.link));
+  const posts = [...fresh, ...previous.filter((p) => p.link && !seen.has(p.link))]
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+    .slice(0, MAX_HISTORY);
+  const data = { profile: USER ? `https://medium.com/@${USER}` : null, posts };
+  const json = JSON.stringify(data, null, 2) + "\n";
   if (old === json) return console.log("Sem mudanças nos posts.");
   await writeFile(OUT, json);
   console.log(`${posts.length} posts gravados em data/medium-posts.json`);
