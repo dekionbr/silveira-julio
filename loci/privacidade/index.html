@@ -84,23 +84,24 @@
 </table></div>
 <p>Não vendemos seus dados e não os usamos para publicidade.</p>
 <h2>4. Inteligência artificial</h2>
-<p>Quando você pede cards de um material, o texto é dividido em trechos e enviado ao Amazon Bedrock, serviço de IA da Amazon Web Services, que roda modelos Claude, da Anthropic. Só o texto do trecho vai para o modelo: seu e-mail e seu identificador não vão.</p>
+<p>Quando você pede cards de um material, o texto é dividido em trechos, e cada trecho é enviado à Anthropic, empresa que desenvolve os modelos de IA Claude, pela API dela. Só o texto do trecho vai para o modelo: seu e-mail e seu identificador não vão.</p>
 <ul>
-<li>A AWS não usa esse conteúdo para treinar modelos.</li>
+<li>A Anthropic não usa esse conteúdo para treinar modelos.</li>
 <li>Os cards gerados podem conter erros. Eles chegam como rascunho, e você revisa antes de estudar.</li>
-<li>Para economizar processamento, guardamos os cards gerados para cada trecho, identificados só por um código calculado a partir do texto (hash), sem ligação com nenhum aluno. Se outra pessoa enviar exatamente o mesmo trecho, ela recebe os mesmos cards. Esse cache não é apagado quando você exclui a conta, porque não guarda nada que identifique você.</li>
+<li>Para economizar processamento, guardamos os cards gerados para cada trecho de lei (resumos e anotações ficam de fora), identificados só por um código calculado a partir do texto (hash), sem ligação com nenhum aluno. Se outra pessoa enviar exatamente o mesmo trecho, ela recebe os mesmos cards. Esse cache não é apagado quando você exclui a conta, porque não guarda nada que identifique você.</li>
 </ul>
 <h2>5. Com quem compartilhamos</h2>
 <p>Usamos fornecedores que tratam dados em nosso nome, só para as finalidades acima:</p>
 <ul>
-<li><strong>Amazon Web Services (AWS):</strong> hospedagem do servidor, banco de dados, arquivos e backups na região de São Paulo; IA pelo Amazon Bedrock (veja a seção 6).</li>
+<li><strong>Amazon Web Services (AWS):</strong> hospedagem do servidor, banco de dados, arquivos e backups na região de São Paulo.</li>
+<li><strong>Anthropic:</strong> geração de cards com IA (veja as seções 4 e 6).</li>
 <li><strong>Google e Apple:</strong> login com a sua conta.</li>
 <li><strong>Google Play e App Store:</strong> cobrança da assinatura. Não recebemos os dados do seu cartão.</li>
 <li><strong>RevenueCat:</strong> confirmação do estado da assinatura. Recebe o identificador interno da sua conta no Loci, não o seu e-mail.</li>
 </ul>
 <p>Também podemos compartilhar dados quando uma lei ou uma ordem de autoridade exigir.</p>
 <h2>6. Transferência internacional</h2>
-<p>Seus dados ficam em servidores no Brasil (AWS, região de São Paulo). Na geração de cards, o trecho de texto pode ser processado em data centers da AWS fora do Brasil, conforme a disponibilidade do modelo. O RevenueCat também opera fora do país. Essas transferências se apoiam nas garantias contratuais de proteção de dados desses fornecedores, como prevê o art. 33 da LGPD.</p>
+<p>Seus dados ficam em servidores no Brasil (AWS, região de São Paulo). Na geração de cards, o trecho de texto é processado pela Anthropic, nos Estados Unidos. O RevenueCat também opera fora do país. Essas transferências se apoiam nas garantias contratuais de proteção de dados desses fornecedores, como prevê o art. 33 da LGPD.</p>
 <h2>7. Por quanto tempo guardamos</h2>
 <div class="wrap"><table>
 <thead>
