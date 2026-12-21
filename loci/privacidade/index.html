@@ -45,6 +45,7 @@
 </ul>
 <p><strong>Uso e assinatura.</strong> Registramos quantas páginas você processou no mês, o resultado de cada geração de cards e o estado da sua assinatura Premium (ativa, expirada, cancelada).</p>
 <p><strong>Registros técnicos.</strong> O servidor registra o endereço chamado, a resposta e o tempo de cada requisição. Nesses registros você aparece só como um código derivado do seu identificador, sem e-mail, sem endereço IP e sem o conteúdo enviado.</p>
+<p><strong>Relatórios de erro.</strong> Quando o app ou o servidor falham, um relatório técnico vai para o Sentry: a mensagem de erro, o trecho do código onde ele aconteceu, a versão do app, o modelo do aparelho e a versão do sistema. O relatório não leva seu e-mail, seu endereço IP, capturas de tela nem o conteúdo dos seus materiais e cards.</p>
 <p><strong>No seu aparelho.</strong> O app guarda uma cópia dos seus dados de estudo para funcionar sem internet, mais as credenciais de sessão no armazenamento seguro do sistema. Os lembretes de revisão são agendados no próprio aparelho.</p>
 <p>Não usamos ferramentas de publicidade nem de análise de comportamento. Não pedimos acesso à câmera, ao microfone, aos contatos nem à localização.</p>
 <h2>3. Para que usamos os dados e com que base legal</h2>
@@ -95,13 +96,14 @@
 <ul>
 <li><strong>Amazon Web Services (AWS):</strong> hospedagem do servidor, banco de dados, arquivos e backups na região de São Paulo.</li>
 <li><strong>Anthropic:</strong> geração de cards com IA (veja as seções 4 e 6).</li>
+<li><strong>Sentry (Functional Software, Inc.):</strong> relatórios de erro do app e do servidor, para corrigir falhas.</li>
 <li><strong>Google e Apple:</strong> login com a sua conta.</li>
 <li><strong>Google Play e App Store:</strong> cobrança da assinatura. Não recebemos os dados do seu cartão.</li>
 <li><strong>RevenueCat:</strong> confirmação do estado da assinatura. Recebe o identificador interno da sua conta no Loci, não o seu e-mail.</li>
 </ul>
 <p>Também podemos compartilhar dados quando uma lei ou uma ordem de autoridade exigir.</p>
 <h2>6. Transferência internacional</h2>
-<p>Seus dados ficam em servidores no Brasil (AWS, região de São Paulo). Na geração de cards, o trecho de texto é processado pela Anthropic, nos Estados Unidos. O RevenueCat também opera fora do país. Essas transferências se apoiam nas garantias contratuais de proteção de dados desses fornecedores, como prevê o art. 33 da LGPD.</p>
+<p>Seus dados ficam em servidores no Brasil (AWS, região de São Paulo). Na geração de cards, o trecho de texto é processado pela Anthropic, nos Estados Unidos. Os relatórios de erro são processados pelo Sentry, também nos Estados Unidos, e o RevenueCat também opera fora do país. Essas transferências se apoiam nas garantias contratuais de proteção de dados desses fornecedores, como prevê o art. 33 da LGPD.</p>
 <h2>7. Por quanto tempo guardamos</h2>
 <div class="wrap"><table>
 <thead>
@@ -126,6 +128,10 @@
 <tr>
 <td>Registros técnicos do servidor</td>
 <td>14 dias</td>
+</tr>
+<tr>
+<td>Relatórios de erro (Sentry)</td>
+<td>Até 90 dias</td>
 </tr>
 <tr>
 <td>Backups do banco de dados</td>
