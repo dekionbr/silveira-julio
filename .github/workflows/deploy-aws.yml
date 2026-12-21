@@ -1,0 +1,58 @@
+name: Publicar na AWS
+
+# Publica o site no S3 + CloudFront. O commit que a Action do Medium faz com o
+# GITHUB_TOKEN não dispara push; por isso o workflow_run abaixo.
+on:
+  push:
+    branches: [master]
+  workflow_run:
+    workflows: ["Atualizar posts do Medium"]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-aws
+  cancel-in-progress: false
+
+env:
+  BUCKET: silveirajulio-site-715297312246
+  DISTRIBUTION: E8CQ4M2LIML4Y
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      # ref: master pega o commit da Action do Medium no workflow_run.
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::715297312246:role/site-pessoal-deploy
+          aws-region: sa-east-1
+
+      - name: Envia os arquivos
+        run: |
+          set -euo pipefail
+          # Fora do site: git, workflows, scripts e arquivos do GitHub Pages.
+          EXCL=(--exclude ".git/*" --exclude ".github/*" --exclude "scripts/*" \
+                --exclude "CNAME" --exclude ".nojekyll" --exclude ".gitignore" --exclude "README.md")
+          # Assets: 1 dia. HTML, JSON, XML, TXT e manifest: 5 minutos.
+          aws s3 sync . "s3://$BUCKET" --delete "${EXCL[@]}" \
+            --exclude "*.html" --exclude "*.json" --exclude "*.xml" --exclude "*.txt" --exclude "*.webmanifest" \
+            --cache-control "public, max-age=86400"
+          aws s3 sync . "s3://$BUCKET" "${EXCL[@]}" --exclude "*" \
+            --include "*.html" --include "*.json" --include "*.xml" --include "*.txt" \
+            --cache-control "public, max-age=300"
+          aws s3 cp site.webmanifest "s3://$BUCKET/site.webmanifest" \
+            --content-type application/manifest+json --cache-control "public, max-age=300"
+
+      - name: Limpa o cache do CloudFront
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*" --query Invalidation.Id --output text
