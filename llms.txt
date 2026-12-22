@@ -12,8 +12,8 @@
 - Órama, Grupo Fulllab, CMCorp, Grupo J3/Clickbus e Oficina Interativa, desde 2006.
 
 ## Projetos em destaque
-- [EBS Simples (ETALENT)](https://etalent.com.br/ebs-simples/): avaliação do perfil comportamental DISC de candidatos para recrutamento e seleção; desenvolvimento fullstack em .NET e Angular.
 - [Loci](https://silveirajulio.com.br/loci/): app de estudo para concursos jurídicos, em desenvolvimento para Android e iOS.
+- [EBS Simples (ETALENT)](https://etalent.com.br/ebs-simples/): avaliação do perfil comportamental DISC de candidatos para recrutamento e seleção; desenvolvimento fullstack em .NET e Angular.
 
 ## Formação
 - Bacharelado em Sistemas de Informação, Universidade Castelo Branco (2011–2017).
