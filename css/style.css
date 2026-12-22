@@ -467,6 +467,7 @@ body.is-ready .hero__sub { opacity: 1; transform: none; }
 .work__arrow { font-size: 26px; justify-self: end; transition: transform .5s var(--ease), color .3s; }
 .work__item > a:hover .work__name, .work__row:hover .work__name { transform: translateX(16px); color: var(--accent); }
 .work__item > a:hover .work__arrow, .work__row:hover .work__arrow { transform: rotate(45deg); color: var(--accent); }
+.work__item > a:hover .work__arrow--internal { transform: translateX(6px); }
 .work__case { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; position: relative; z-index: 3; }
 .work__case:hover { text-decoration-thickness: 2px; }
 .work__list:hover .work__item > :is(a, .work__row):not(:hover) { color: var(--ink-mute); }
