@@ -1,4 +1,4 @@
-/* Página do Loci: as mesmas interações do portfólio (js/main.js), sem o que só existe lá. */
+/* Páginas do Loci e da Magus: as mesmas interações do portfólio (js/main.js), sem o que só existe lá. */
 (() => {
   "use strict";
 
@@ -58,8 +58,8 @@
 
   /* ---------- Card que vira ---------- */
   const card = $(".flip");
-  const [front, back] = $$(".flip__face", card);
-  card.addEventListener("click", () => {
+  const [front, back] = $$(".flip__face");
+  if (card) card.addEventListener("click", () => {
     const flipped = card.getAttribute("aria-pressed") !== "true";
     card.setAttribute("aria-pressed", String(flipped));
     front.setAttribute("aria-hidden", String(flipped));

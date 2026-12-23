@@ -1,0 +1,40 @@
+/* Página do redesign da Magus. Base: /css/style.css; etapas e molduras: /loci/loci.css. */
+.magus .hero { display: grid; align-content: start; gap: clamp(28px, 4vw, 56px); padding-block: 120px 56px; }
+.magus .hero__title { font-size: clamp(84px, 17vw, 270px); }
+.magus .hero__pre { line-height: 1.6; }
+/* Folga para a perna do "g", que o overflow da linha cortava. */
+.magus .hero__row { padding-bottom: .24em; margin-bottom: -.16em; }
+:where(.magus .hero) .char { transform: translateY(135%); }
+
+/* ---------- Comparação ---------- */
+.compare { --x: 50%; position: relative; aspect-ratio: 8 / 5; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: #fff; box-shadow: var(--shadow); }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare__old { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.compare__line { position: absolute; inset-block: 0; left: var(--x); width: 4px; margin-left: -2px; background: #0b2b31; pointer-events: none; }
+.compare__line::after { content: "↔"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 52px; height: 52px; translate: -50% -50%; border-radius: 50%; background: #0b2b31; color: #fff; font: 500 22px/1 var(--f-body, sans-serif); }
+.compare__tag { position: absolute; bottom: 16px; left: 16px; padding: 8px 12px; background: #0b2b31; color: #fff; font: 500 13px/1 var(--f-mono); pointer-events: none; }
+.compare__tag--new { left: auto; right: 16px; }
+.compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:has(.compare__range:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+.compare__hint, .film figcaption { font: 400 11px/1.5 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); }
+.magus .compare__hint { margin-top: -12px; }
+
+/* ---------- Vídeo ---------- */
+.film { margin-top: clamp(56px, 8vw, 110px); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 4px; background: #0b2b31; }
+.film figcaption { margin-top: 16px; }
+
+/* ---------- Pares ---------- */
+.pair { display: grid; gap: 28px; }
+.step figure { margin: 0; min-width: 0; }
+.step figcaption { margin-bottom: 10px; font: 500 13px/1 var(--f-mono); color: var(--accent); }
+.pair img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.step__shots figure { flex: 0 1 264px; }
+.credit { margin: 72px 0 0; max-width: 62ch; color: var(--ink-dim); }
+
+@media (max-width: 860px) {
+  .magus .hero__title { font-size: 27vw; }
+  .compare { aspect-ratio: 4 / 5; }
+  .compare img { object-position: 50% 0; }
+  .compare__line::after { width: 44px; height: 44px; }
+}

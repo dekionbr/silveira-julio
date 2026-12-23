@@ -14,7 +14,7 @@ Desenvolvido em **HTML, CSS e JavaScript puros**, sem frameworks, bibliotecas ou
 | 01 | Sobre | Perfil profissional e números de destaque |
 | 02 | Experiência | Linha do tempo com as empresas, de 2006 até hoje |
 | 03 | Competências | Tecnologias, pagamentos e finanças, arquitetura e práticas |
-| 04 | Projetos | Projetos desenvolvidos e mantidos, incluindo o Loci, o EBS Simples (ETALENT), o AutoTEF (Stone) e o app de vendas do Grupo Mateus |
+| 04 | Projetos | Projetos desenvolvidos e mantidos, incluindo o Loci, o EBS Simples (ETALENT), o redesign da Magus, o AutoTEF (Stone) e o app de vendas do Grupo Mateus |
 | 05 | Depoimentos | Recomendações de Claudia Mere (com tradução do inglês), Daniel Fontoura, Leonardo Gomes e George De Luca |
 | 06 | Formação | Formação acadêmica, palestras e idiomas |
 | 07 | Certificações | 49 certificados com filtro por área e paginação |
@@ -35,6 +35,7 @@ Desenvolvido em **HTML, CSS e JavaScript puros**, sem frameworks, bibliotecas ou
 ├── css/style.css                           # estilos e temas (variáveis em :root)
 ├── js/main.js                              # tema, animações e interações
 ├── loci/                                   # página do app Loci, privacidade e termos
+├── magus/                                  # redesign da Magus: antes e depois (usa loci.css e loci.js)
 ├── assets/certificado-aspnetcore-angular.pdf
 └── assets/julio-silveira-cv.pdf            # currículo para download (seção Contato)
 ```

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magus: o mesmo site, treze anos depois — Julio Silveira</title>
+  <meta name="description" content="Em 2013, desenvolvi o front do site da Magus. Em 2026, refiz o site por iniciativa própria. Veja o antes e o depois.">
+  <meta name="theme-color" content="#060c1a">
+  <link rel="canonical" href="https://silveirajulio.com.br/magus/">
+  <meta property="og:title" content="Magus: o mesmo site, treze anos depois">
+  <meta property="og:description" content="Em 2013, desenvolvi o front do site da Magus. Em 2026, refiz o site por iniciativa própria. Veja o antes e o depois.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://silveirajulio.com.br/magus/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://silveirajulio.com.br/magus/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <script>
+    // aplica o tema antes da renderização para evitar "piscar"
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=2026121802">
+  <link rel="stylesheet" href="/loci/loci.css?v=2">
+  <link rel="stylesheet" href="/magus/magus.css?v=1">
+  <noscript><style>.header,.hero__meta,.hero__sub,.fade-up,.reveal-line,.word{opacity:1!important;transform:none!important}.theme-toggle,.header__menu{display:none!important}</style></noscript>
+</head>
+<body class="magus">
+  <header class="header" id="header">
+    <a href="/" class="header__logo" aria-label="Portfólio de Julio Silveira">J<span>/</span>S</a>
+    <nav class="header__nav" id="nav" aria-label="Navegação da página">
+      <a href="#projeto"><em>01</em> Projeto</a>
+      <a href="#mudancas"><em>02</em> O que mudou</a>
+      <a href="#como"><em>03</em> Como foi feito</a>
+      <a href="/#projetos"><em>←</em> Portfólio</a>
+    </nav>
+    <div class="header__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button>
+      <button class="header__menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__light" aria-hidden="true">
+        <span class="beam beam--1"></span>
+        <span class="beam beam--2"></span>
+        <span class="hero__grid"></span>
+      </div>
+      <div class="hero__spot" id="heroSpot" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__pre"><span class="reveal-line">Redesign · Iniciativa própria</span></p>
+        <h1 class="hero__title" aria-label="Magus"><span class="hero__row"><span class="hero__word--accent" data-split>Magus</span></span></h1>
+        <div class="hero__sub">
+          <p>Em 2013, desenvolvi o front do site da Magus, empresa que desenvolve shopping centers. Em 2026, voltei a ele por conta própria e refiz tudo.</p>
+          <p class="hero__tags">Estudo independente<br>Não é o site oficial</p>
+        </div>
+      </div>
+
+      <div class="compare fade-up" id="compare">
+        <img src="/magus/assets/inicio-depois.webp" width="1800" height="1125" alt="Página inicial de 2026: o título Do terreno ao shopping aberto, com o traço da marca em volta de uma foto aérea">
+        <img class="compare__old" src="/magus/assets/inicio-antes.webp" width="1800" height="1125" alt="Página inicial de 2013: banner com foto aérea, dois destaques e um formulário">
+        <span class="compare__tag" aria-hidden="true">2013</span><span class="compare__tag compare__tag--new" aria-hidden="true">2026</span>
+        <span class="compare__line" aria-hidden="true"></span>
+        <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Quanto do site de 2013 aparece na comparação">
+      </div>
+      <p class="compare__hint">Arraste para comparar</p>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Marca</span><b>◆</b><span>Front-end</span><b>◆</b><span>WordPress</span><b>◆</b><span>Elementor</span><b>◆</b><span>Acessibilidade</span><b>◆</b><span>Celular</span><b>◆</b>
+        <span>Marca</span><b>◆</b><span>Front-end</span><b>◆</b><span>WordPress</span><b>◆</b><span>Elementor</span><b>◆</b><span>Acessibilidade</span><b>◆</b><span>Celular</span><b>◆</b>
+        <span>Marca</span><b>◆</b><span>Front-end</span><b>◆</b><span>WordPress</span><b>◆</b><span>Elementor</span><b>◆</b><span>Acessibilidade</span><b>◆</b><span>Celular</span><b>◆</b>
+        <span>Marca</span><b>◆</b><span>Front-end</span><b>◆</b><span>WordPress</span><b>◆</b><span>Elementor</span><b>◆</b><span>Acessibilidade</span><b>◆</b><span>Celular</span><b>◆</b>
+      </div>
+    </div>
+
+    <!-- ============ PROJETO ============ -->
+    <section class="section about" id="projeto">
+      <header class="section__head">
+        <span class="section__num">01</span>
+        <span class="section__rule"></span>
+        <span class="section__name">Projeto</span>
+      </header>
+      <div class="about__grid">
+        <h2 class="about__lead" data-words>O mesmo site, treze anos depois.</h2>
+        <div class="about__body">
+          <p class="fade-up">O tema WordPress de 2013 era meu. Para comparar de verdade, recuperei o código, os textos e as imagens de um backup e pus o site antigo para rodar de novo em Docker.</p>
+          <p class="fade-up">Com ele de pé, dava para ver o que envelheceu. A oferta de terreno, por exemplo, aparecia na capa com o nome de “Novos negócios”.</p>
+          <p class="fade-up">Ninguém encomendou este redesign. É um <strong>estudo meu</strong>, feito com o conteúdo do site original.</p>
+        </div>
+      </div>
+      <figure class="film fade-up">
+        <video controls muted playsinline preload="none" poster="/magus/assets/video.webp" width="1920" height="1080" aria-label="Vídeo sem som que mostra a passagem do site de 2013 para o de 2026"><source src="/magus/assets/magus-antes-e-depois.mp4" type="video/mp4"></video>
+        <figcaption>De 2013 a 2026 em 57 segundos, sem som</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ MUDANÇAS ============ -->
+    <section class="section screens" id="mudancas">
+      <header class="section__head">
+        <span class="section__num">02</span>
+        <span class="section__rule"></span>
+        <span class="section__name">O que mudou</span>
+      </header>
+      <h2 class="section__title" data-words>Três telas, antes e depois.</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step__text fade-up">
+            <span class="step__idx">2.1</span>
+            <h3 class="step__title">O terreno ganhou um formulário próprio</h3>
+            <p>A página antiga terminava no formulário geral de contato, que pedia empresa e área de atuação.</p><p>A nova pergunta o que interessa para avaliar uma área: onde fica, quanto mede e quem está oferecendo.</p>
+          </div>
+          <div class="pair fade-up">
+            <figure class="pair__item"><figcaption>2013</figcaption><img src="/magus/assets/terreno-antes.webp" width="1440" height="1200" alt="Página de terreno de 2013, com foto de um campo, um parágrafo e o formulário geral" loading="lazy"></figure>
+            <figure class="pair__item"><figcaption>2026</figcaption><img src="/magus/assets/terreno-depois.webp" width="1440" height="1200" alt="Página Ofereça seu terreno de 2026, com campos de cidade, área e endereço" loading="lazy"></figure>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step__text fade-up">
+            <span class="step__idx">2.2</span>
+            <h3 class="step__title">A história saiu de trás do mouse</h3>
+            <p>Em 2013, cada ano da linha do tempo só abria quando o mouse passava por cima. No celular, não há mouse.</p><p>Agora o ano e o fato aparecem juntos, em uma lista que se lê de cima para baixo.</p>
+          </div>
+          <div class="pair fade-up">
+            <figure class="pair__item"><figcaption>2013</figcaption><img src="/magus/assets/tempo-antes.webp" width="1440" height="1200" alt="Linha do tempo de 2013, só com os anos e a instrução de passar o mouse" loading="lazy"></figure>
+            <figure class="pair__item"><figcaption>2026</figcaption><img src="/magus/assets/tempo-depois.webp" width="1440" height="1200" alt="Linha do tempo de 2026, com os anos e os fatos lado a lado" loading="lazy"></figure>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step__text fade-up">
+            <span class="step__idx">2.3</span>
+            <h3 class="step__title">O celular deixou de ser uma miniatura</h3>
+            <p>O layout antigo tinha 990 pixels fixos, e o telefone encolhia a página inteira para caber.</p><p>O novo se reorganiza em cada largura de tela, com botões do tamanho do dedo.</p>
+          </div>
+          <div class="step__shots step__shots--two fade-up">
+            <figure class=""><figcaption>2013</figcaption><div class="phone"><img src="/magus/assets/celular-antes.webp" width="780" height="1688" alt="Site de 2013 no celular, com a página inteira encolhida no alto da tela" loading="lazy"></div></figure>
+            <figure class=""><figcaption>2026</figcaption><div class="phone"><img src="/magus/assets/celular-depois.webp" width="780" height="1688" alt="Site de 2026 no celular, com título grande e dois botões" loading="lazy"></div></figure>
+          </div>
+        </li>
+      </ol>
+      <p class="screens__note">Telas dos dois sites em ambiente local. Dados pendentes de confirmação ficaram de fora.</p>
+    </section>
+
+    <!-- ============ COMO ============ -->
+    <section class="section" id="como">
+      <header class="section__head">
+        <span class="section__num">03</span>
+        <span class="section__rule"></span>
+        <span class="section__name">Como foi feito</span>
+      </header>
+      <h2 class="section__title" data-words>Um traço que vira caminho.</h2>
+      <div class="features">
+        <div class="feature fade-up"><h3>A marca</h3><p>O símbolo antigo já lembrava uma escada rolante. Redesenhei o traço e o levei para o site: ele corta a capa, sobe pelas sete etapas do trabalho e marca o topo das páginas.</p></div>
+        <div class="feature fade-up"><h3>Fácil de editar</h3><p>As páginas usam os blocos comuns do Elementor gratuito. Cabeçalho, rodapé e estilos ficam em um tema próprio, com poucas linhas de JavaScript.</p></div>
+        <div class="feature fade-up"><h3>Base atual</h3><p>De WordPress 4.1 com PHP 5.6 para WordPress 7.2 com PHP 8.6. Os dois sites rodam em ambientes separados, lado a lado.</p></div>
+      </div>
+      <p class="credit">Estudo independente, sem vínculo com a Magus. A marca, os textos originais e as fotos pertencem aos seus titulares.</p>
+      <footer class="footer">
+        <span>© <span id="year">2026</span> Julio Silveira. Todos os direitos reservados.</span>
+        <a href="/#contato" class="footer__top">Contato</a>
+        <a href="#top" class="footer__top">Voltar ao topo ↑</a>
+      </footer>
+    </section>
+
+  </main>
+  <script src="/loci/loci.js?v=3"></script>
+  <script src="/magus/magus.js?v=1"></script>
+</body>
+</html>
