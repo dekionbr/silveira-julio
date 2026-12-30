@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://silveirajulio.com.br/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://silveirajulio.com.br/loci/</loc>
@@ -11,5 +11,9 @@
   <url>
     <loc>https://silveirajulio.com.br/magus/</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://silveirajulio.com.br/mundo-invertido/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,10 @@
+/* Página do Mundo Invertido. Base: /css/style.css; etapas: /loci/loci.css; hero, vídeo e pares: /magus/magus.css. */
+.mundo .hero__title { font-size: clamp(56px, 12.5vw, 200px); }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.hero .shot { box-shadow: var(--shadow); }
+.trio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+.trio figure:first-child { grid-column: 1 / -1; }
+
+@media (max-width: 860px) {
+  .mundo .hero__title { font-size: 17vw; }
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Mundo Invertido: sorteio, jogo e telão de uma festa — Julio Silveira</title>
+  <meta name="description" content="Um sorteio de aniversário com Pix, painel, telão para a TV, jogo em pixel art e selfie para os stories. Veja as telas e como foi feito.">
+  <meta name="theme-color" content="#060c1a">
+  <link rel="canonical" href="https://silveirajulio.com.br/mundo-invertido/">
+  <meta property="og:title" content="O Mundo Invertido: sorteio, jogo e telão de uma festa">
+  <meta property="og:description" content="Um sorteio de aniversário com Pix, painel, telão para a TV, jogo em pixel art e selfie para os stories. Veja as telas e como foi feito.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://silveirajulio.com.br/mundo-invertido/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://silveirajulio.com.br/mundo-invertido/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <script>
+    // aplica o tema antes da renderização para evitar "piscar"
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=2026121802">
+  <link rel="stylesheet" href="/loci/loci.css?v=2">
+  <link rel="stylesheet" href="/magus/magus.css?v=1">
+  <link rel="stylesheet" href="/mundo-invertido/mundo.css?v=1">
+  <noscript><style>.header,.hero__meta,.hero__sub,.fade-up,.reveal-line,.word{opacity:1!important;transform:none!important}.theme-toggle,.header__menu{display:none!important}</style></noscript>
+</head>
+<body class="magus mundo">
+  <header class="header" id="header">
+    <a href="/" class="header__logo" aria-label="Portfólio de Julio Silveira">J<span>/</span>S</a>
+    <nav class="header__nav" id="nav" aria-label="Navegação da página">
+      <a href="#projeto"><em>01</em> Projeto</a>
+      <a href="#telas"><em>02</em> Telas</a>
+      <a href="#como"><em>03</em> Como foi feito</a>
+      <a href="/#projetos"><em>←</em> Portfólio</a>
+    </nav>
+    <div class="header__actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button>
+      <button class="header__menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__light" aria-hidden="true">
+        <span class="beam beam--1"></span>
+        <span class="beam beam--2"></span>
+        <span class="hero__grid"></span>
+      </div>
+      <div class="hero__spot" id="heroSpot" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__pre"><span class="reveal-line">Projeto pessoal · 2026</span></p>
+        <h1 class="hero__title" aria-label="O Mundo Invertido"><span class="hero__row"><span data-split>O&nbsp;Mundo</span></span> <span class="hero__row"><span class="hero__word--accent" data-split>Invertido</span></span></h1>
+        <div class="hero__sub">
+          <p>O sorteio de uma festa de 15 anos, com Pix e painel. No caminho, ganhou um jogo, um telão para a TV e uma selfie para os stories.</p>
+          <p class="hero__tags">Node.js · PostgreSQL<br>JavaScript puro · AWS</p>
+        </div>
+      </div>
+
+      <img class="shot fade-up" src="/mundo-invertido/assets/inicio.webp" width="1800" height="1125" alt="Página inicial: o título O Mundo Invertido da Analy sobre um pôr do sol com pinheiros, refletido de cabeça para baixo na água">
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Node.js</span><b>◆</b><span>PostgreSQL</span><b>◆</b><span>Pix</span><b>◆</b><span>Canvas 2D</span><b>◆</b><span>Web Push</span><b>◆</b><span>Docker</span><b>◆</b><span>AWS</span><b>◆</b>
+        <span>Node.js</span><b>◆</b><span>PostgreSQL</span><b>◆</b><span>Pix</span><b>◆</b><span>Canvas 2D</span><b>◆</b><span>Web Push</span><b>◆</b><span>Docker</span><b>◆</b><span>AWS</span><b>◆</b>
+        <span>Node.js</span><b>◆</b><span>PostgreSQL</span><b>◆</b><span>Pix</span><b>◆</b><span>Canvas 2D</span><b>◆</b><span>Web Push</span><b>◆</b><span>Docker</span><b>◆</b><span>AWS</span><b>◆</b>
+        <span>Node.js</span><b>◆</b><span>PostgreSQL</span><b>◆</b><span>Pix</span><b>◆</b><span>Canvas 2D</span><b>◆</b><span>Web Push</span><b>◆</b><span>Docker</span><b>◆</b><span>AWS</span><b>◆</b>
+      </div>
+    </div>
+
+    <!-- ============ PROJETO ============ -->
+    <section class="section about" id="projeto">
+      <header class="section__head">
+        <span class="section__num">01</span>
+        <span class="section__rule"></span>
+        <span class="section__name">Projeto</span>
+      </header>
+      <div class="about__grid">
+        <h2 class="about__lead" data-words>Era para ser só um sorteio de cem números.</h2>
+        <div class="about__body">
+          <p class="fade-up">O pedido era simples: escolher um número, pagar por Pix e acompanhar tudo em um painel. O tema da festa mudou o rumo, com um mundo de cabeça para baixo já na primeira tela.</p>
+          <p class="fade-up">A aniversariante virou personagem de um jogo de plataforma. O sorteio virou espetáculo para a TV da festa. E cada convidado pode sair com uma foto pronta para postar.</p>
+          <p class="fade-up">Tudo roda em <strong>um único serviço Node.js</strong>, com HTML, CSS e JavaScript puros no navegador.</p>
+        </div>
+      </div>
+      <figure class="film fade-up">
+        <video controls muted playsinline preload="none" poster="/mundo-invertido/assets/telao.webp" width="1920" height="1080" aria-label="Vídeo sem som do telão: contagem regressiva, luzes correndo pelos números e o resultado com confetes"><source src="/mundo-invertido/assets/telao.mp4" type="video/mp4"></video>
+        <figcaption>O telão da festa em 33 segundos, sem som</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ TELAS ============ -->
+    <section class="section screens" id="telas">
+      <header class="section__head">
+        <span class="section__num">02</span>
+        <span class="section__rule"></span>
+        <span class="section__name">Telas</span>
+      </header>
+      <h2 class="section__title" data-words>Do número escolhido à foto no story.</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step__text fade-up">
+            <span class="step__idx">2.1</span>
+            <h3 class="step__title">Escolher, pagar e pronto</h3>
+            <p>A cartela mostra o que está livre, reservado ou comprado. Depois do pagamento, tocar em um número mostra o primeiro nome e a mensagem de quem comprou.</p><p>O código da compra já vai dentro do Pix. A reserva dura 30 minutos, com contagem na tela.</p>
+          </div>
+          <div class="step__shots step__shots--two fade-up">
+            <figure><figcaption>Cartela</figcaption><div class="phone"><img src="/mundo-invertido/assets/cartela.webp" width="780" height="1688" alt="Cartela no celular, com três números escolhidos e a barra com o total" loading="lazy"></div></figure>
+            <figure><figcaption>Pix</figcaption><div class="phone"><img src="/mundo-invertido/assets/pagamento.webp" width="780" height="1688" alt="Página de pagamento, com o código da compra, o prazo da reserva e o QR code" loading="lazy"></div></figure>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step__text fade-up">
+            <span class="step__idx">2.2</span>
+            <h3 class="step__title">O painel cabe em uma senha</h3>
+            <p>Conferir pagamentos, desfazer um engano, ensaiar o telão e sortear: tudo em uma página.</p><p>Cada compra gera uma notificação no celular, mesmo com o painel fechado.</p>
+          </div>
+          <img class="shot fade-up" src="/mundo-invertido/assets/painel.webp" width="1800" height="1125" alt="Painel com os totais, os controles do telão, as notificações e a lista de compras fictícias" loading="lazy">
+        </li>
+        <li class="step">
+          <div class="step__text fade-up">
+            <span class="step__idx">2.3</span>
+            <h3 class="step__title">Três fases contra o Trio do Avesso</h3>
+            <p>Um jogo de plataforma em pixel art, com personagens originais: a Coruja, a Aranha Novelo e o Geleião.</p><p>Cada quadro é desenhado em código, sem motor de jogo. Quem vence entra no ranking.</p>
+          </div>
+          <div class="trio fade-up">
+            <figure><figcaption>Fase 1</figcaption><img class="shot" src="/mundo-invertido/assets/jogo-coruja.webp" width="1200" height="675" alt="A personagem solta um pulso em forma de arco-íris contra a coruja" loading="lazy"></figure>
+            <figure><figcaption>Fase 2</figcaption><img class="shot" src="/mundo-invertido/assets/jogo-aranha.webp" width="1200" height="675" alt="A luta contra a aranha feita de novelo de lã" loading="lazy"></figure>
+            <figure><figcaption>Fase 3</figcaption><img class="shot" src="/mundo-invertido/assets/jogo-geleiao.webp" width="1200" height="675" alt="A luta contra o Geleião, um slime gigante de três olhos" loading="lazy"></figure>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step__text fade-up">
+            <span class="step__idx">2.4</span>
+            <h3 class="step__title">A lembrança sai pronta para o story</h3>
+            <p>O convidado tira uma selfie ou envia uma foto. A página junta a personagem, uma polaroid e a pontuação de quem venceu o jogo.</p><p>A imagem é montada no próprio celular. A foto do convidado não passa pelo servidor.</p>
+          </div>
+          <div class="step__shots step__shots--two fade-up">
+            <figure><figcaption>A página</figcaption><div class="phone"><img src="/mundo-invertido/assets/selfie.webp" width="780" height="1688" alt="Página da selfie, com a prévia, o ajuste de tamanho e o botão de compartilhar" loading="lazy"></div></figure>
+            <figure><figcaption>O resultado</figcaption><img class="shot" src="/mundo-invertido/assets/story.webp" width="1080" height="1920" alt="Imagem final no formato de story, com uma convidada ilustrada, a personagem e a polaroid" loading="lazy"></figure>
+          </div>
+        </li>
+      </ol>
+      <p class="screens__note">Cópia local, com nomes, compras e pontos fictícios. A personagem do jogo ocupa o lugar das fotos.</p>
+    </section>
+
+    <!-- ============ COMO ============ -->
+    <section class="section" id="como">
+      <header class="section__head">
+        <span class="section__num">03</span>
+        <span class="section__rule"></span>
+        <span class="section__name">Como foi feito</span>
+      </header>
+      <h2 class="section__title" data-words>Simples de usar, difícil de quebrar.</h2>
+      <div class="features">
+        <div class="feature fade-up"><h3>Um número, um dono</h3><p>Quem garante isso é o PostgreSQL, com um índice único que só vale para compras ativas. Nos testes, dez pessoas disputam o mesmo número ao mesmo tempo e só uma leva.</p></div>
+        <div class="feature fade-up"><h3>Telas em sincronia</h3><p>A animação do telão depende só do tempo decorrido, então a TV e os celulares mostram a mesma luz. O servidor segura o nome do ganhador até ela terminar.</p></div>
+        <div class="feature fade-up"><h3>Pouca coisa para manter</h3><p>O sorteio roda em um contêiner próprio e divide com o <a href="/loci/">Loci</a> o servidor na AWS, o PostgreSQL e o Caddy. Um comando gera a imagem e publica.</p></div>
+      </div>
+      <p class="credit">O site da festa é só para convidados, por isso não há link para ele aqui.</p>
+      <footer class="footer">
+        <span>© <span id="year">2026</span> Julio Silveira. Todos os direitos reservados.</span>
+        <a href="/#contato" class="footer__top">Contato</a>
+        <a href="#top" class="footer__top">Voltar ao topo ↑</a>
+      </footer>
+    </section>
+
+  </main>
+  <script src="/loci/loci.js?v=3"></script>
+</body>
+</html>

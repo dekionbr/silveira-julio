@@ -15,6 +15,7 @@
 - [Loci](https://silveirajulio.com.br/loci/): app de estudo para concursos jurídicos, em desenvolvimento para Android e iOS.
 - [EBS Simples (ETALENT)](https://etalent.com.br/ebs-simples/): avaliação do perfil comportamental DISC de candidatos para recrutamento e seleção; desenvolvimento fullstack em .NET e Angular.
 - [Magus](https://silveirajulio.com.br/magus/): redesign independente, por iniciativa própria, de um site cujo front Julio desenvolveu em 2013; WordPress e Elementor.
+- [O Mundo Invertido](https://silveirajulio.com.br/mundo-invertido/): sorteio de uma festa de 15 anos com Pix, painel, telão sincronizado, jogo em pixel art e selfie; Node.js, PostgreSQL, JavaScript puro e AWS.
 
 ## Formação
 - Bacharelado em Sistemas de Informação, Universidade Castelo Branco (2011–2017).
