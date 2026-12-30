@@ -1,0 +1,44 @@
+/* Só o que o jogo usa do site da festa. */
+@font-face { font-family: Righteous; src: url("righteous.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 400; src: url("figtree-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; font-weight: 600; src: url("figtree-600.woff2") format("woff2"); font-display: swap; }
+:root {
+  color-scheme: dark;
+  --fundo: #0d1426; --papel: #18223d; --tinta: #f6eede; --suave: #aeb8d3; --linha: #46547a; --noite: #0b1122;
+  --ambar: #ffc266; --ambar-claro: #ffd694; --display: Righteous, "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 1.0625rem/1.5 Figtree, system-ui, sans-serif; }
+h1 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
+[hidden] { display: none !important; }
+p { margin: 0; }
+.suave { color: var(--suave); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.botao { font: 600 1.0625rem/1.2 Figtree, system-ui, sans-serif; min-height: 48px; padding: .7rem 1.3rem; border-radius: 999px; border: 2px solid var(--ambar); background: var(--ambar); color: var(--noite); cursor: pointer; }
+.botao:hover { background: var(--ambar-claro); border-color: var(--ambar-claro); }
+.botao:disabled { opacity: .5; cursor: not-allowed; }
+.botao.claro { background: transparent; color: var(--tinta); border-color: var(--linha); }
+.botao.claro:hover { border-color: var(--tinta); }
+.botao.pequeno { min-height: 44px; padding: .4rem 1rem; font-size: 1rem; }
+.jogo { padding: 1rem .75rem .5rem; text-align: center; }
+.jogo > * + * { margin-top: .8rem; }
+.placar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font: 1.05rem var(--display); }
+#vidas { display: flex; gap: 4px; }
+#vidas i { width: 20px; height: 20px; border-radius: 50%; background: #ff7f9e; border: 2px solid #ff7f9e; }
+#vidas i.perdida { background: none; border-color: var(--linha); }
+#distancia { white-space: pre-line; line-height: 1.2; min-width: 5.2rem; text-align: right; }
+.energia { flex: 1; max-width: 340px; }
+.medidor { height: 14px; margin-top: 3px; border-radius: 7px; background: var(--papel); border: 2px solid var(--linha); overflow: hidden; }
+.medidor i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #ff8678, #ffd166, #4fdcc4, #8aa9f2, #d98bd0); }
+.medidor.cheia { border-color: var(--tinta); }
+.visor { position: relative; }
+#tela { display: block; width: 100%; border-radius: 12px; image-rendering: pixelated; touch-action: none; background: var(--noite); }
+.painel-jogo { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem; padding: 1rem; border-radius: 12px; background: rgba(11, 17, 34, .82); }
+.painel-jogo h1 { font-size: clamp(1.3rem, 5vw, 2.6rem); color: var(--ambar); }
+.painel-jogo p { max-width: 34rem; }
+.comandos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+#b-poder { grid-column: 1 / -1; min-height: 52px; }
+.comandos .botao { min-height: 72px; padding-inline: .4rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ligacao { font: inherit; color: var(--ambar); background: none; border: 0; padding: .6rem; text-decoration: underline; cursor: pointer; }
+@media (hover: none) { .teclas { display: none; } }
+@media (hover: hover) and (min-width: 641px) { .comandos .botao { min-height: 48px; } #b-poder { min-height: 48px; } }

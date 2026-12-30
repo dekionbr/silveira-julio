@@ -36,7 +36,7 @@ Desenvolvido em **HTML, CSS e JavaScript puros**, sem frameworks, bibliotecas ou
 ├── js/main.js                              # tema, animações e interações
 ├── loci/                                   # página do app Loci, privacidade e termos
 ├── magus/                                  # redesign da Magus: antes e depois (usa loci.css e loci.js)
-├── mundo-invertido/                        # sorteio, jogo e telão de uma festa (usa loci.css, loci.js e magus.css)
+├── mundo-invertido/                        # sorteio, jogo e telão de uma festa (usa loci.css, loci.js e magus.css); jogo/ é a cópia jogável
 ├── assets/certificado-aspnetcore-angular.pdf
 └── assets/julio-silveira-cv.pdf            # currículo para download (seção Contato)
 ```

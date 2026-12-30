@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/css/style.css?v=2026121802">
   <link rel="stylesheet" href="/loci/loci.css?v=2">
   <link rel="stylesheet" href="/magus/magus.css?v=1">
-  <link rel="stylesheet" href="/mundo-invertido/mundo.css?v=1">
+  <link rel="stylesheet" href="/mundo-invertido/mundo.css?v=2">
   <noscript><style>.header,.hero__meta,.hero__sub,.fade-up,.reveal-line,.word{opacity:1!important;transform:none!important}.theme-toggle,.header__menu{display:none!important}</style></noscript>
 </head>
 <body class="magus mundo">
@@ -43,7 +43,8 @@
     <nav class="header__nav" id="nav" aria-label="Navegação da página">
       <a href="#projeto"><em>01</em> Projeto</a>
       <a href="#telas"><em>02</em> Telas</a>
-      <a href="#como"><em>03</em> Como foi feito</a>
+      <a href="#jogue"><em>03</em> Jogue</a>
+      <a href="#como"><em>04</em> Como foi feito</a>
       <a href="/#projetos"><em>←</em> Portfólio</a>
     </nav>
     <div class="header__actions">
@@ -141,7 +142,7 @@
           <div class="step__text fade-up">
             <span class="step__idx">2.3</span>
             <h3 class="step__title">Três fases contra o Trio do Avesso</h3>
-            <p>Um jogo de plataforma em pixel art, com personagens originais: a Coruja, a Aranha Novelo e o Geleião.</p><p>Cada quadro é desenhado em código, sem motor de jogo. Quem vence entra no ranking.</p>
+            <p>Um jogo de plataforma em pixel art, com personagens originais: a Coruja, a Aranha Novelo e o Geleião.</p><p>Cada quadro é desenhado em código, sem motor de jogo. Quem vence entra no ranking da festa.</p><p><a href="#jogue">Jogue aqui na página ↓</a></p>
           </div>
           <div class="trio fade-up">
             <figure><figcaption>Fase 1</figcaption><img class="shot" src="/mundo-invertido/assets/jogo-coruja.webp" width="1200" height="675" alt="A personagem solta um pulso em forma de arco-íris contra a coruja" loading="lazy"></figure>
@@ -164,10 +165,22 @@
       <p class="screens__note">Cópia local, com nomes, compras e pontos fictícios. A personagem do jogo ocupa o lugar das fotos.</p>
     </section>
 
+    <!-- ============ JOGUE ============ -->
+    <section class="section play" id="jogue">
+      <header class="section__head">
+        <span class="section__num">03</span>
+        <span class="section__rule"></span>
+        <span class="section__name">Jogue</span>
+      </header>
+      <h2 class="section__title" data-words>Sua vez de enfrentar o Trio do Avesso.</h2>
+      <iframe class="play__frame" id="jogo" src="/mundo-invertido/jogo/" title="Jogo O Trio do Avesso" loading="lazy"></iframe>
+      <p class="play__note">Funciona no teclado e no toque. Correr enche a barra do Pulso Arco-Íris; solte com ela cheia.</p>
+    </section>
+
     <!-- ============ COMO ============ -->
     <section class="section" id="como">
       <header class="section__head">
-        <span class="section__num">03</span>
+        <span class="section__num">04</span>
         <span class="section__rule"></span>
         <span class="section__name">Como foi feito</span>
       </header>
@@ -187,5 +200,6 @@
 
   </main>
   <script src="/loci/loci.js?v=3"></script>
+  <script src="/mundo-invertido/mundo.js?v=1"></script>
 </body>
 </html>

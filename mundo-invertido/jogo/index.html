@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Trio do Avesso, o jogo do Mundo Invertido</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="jogo.css?v=1">
+  <script src="jogo.js?v=1" defer></script>
+</head>
+<body>
+  <main class="jogo">
+    <div class="placar">
+      <div id="vidas" role="img" aria-label="3 vidas"></div>
+      <div class="energia"><span id="rotulo-energia">Pulso Arco-Íris</span><div id="barra-energia" class="medidor"><i id="energia"></i></div></div>
+      <div id="distancia"></div>
+    </div>
+    <div class="visor">
+      <canvas id="tela" height="180" aria-label="Jogo de plataforma: a Analy corre, pula os Tocos e se abaixa das Mariposas de Fumaça"></canvas>
+      <div id="painel-jogo" class="painel-jogo">
+        <h1 id="jogo-titulo">Analy e o Trio do Avesso</h1>
+        <p id="jogo-texto" role="status">São três fases: a Coruja do Avesso, a Aranha Novelo e o Geleião. Correr enche a barra do Pulso Arco-Íris.</p>
+        <button id="jogar" class="botao" type="button">Jogar</button>
+      </div>
+    </div>
+    <div class="comandos">
+      <button id="b-poder" class="botao" type="button" disabled>Pulso Arco-Íris</button>
+      <button id="b-esquerda" class="botao claro" type="button" aria-label="Andar para a esquerda">←</button>
+      <button id="b-direita" class="botao claro" type="button" aria-label="Andar para a direita">→</button>
+      <button id="b-abaixar" class="botao claro" type="button">Abaixar</button>
+      <button id="b-pular" class="botao claro" type="button">Pular</button>
+    </div>
+    <p class="suave teclas">No teclado: ← e → andam, ↑ ou espaço pula, ↓ abaixa e X solta o Pulso.</p>
+    <p><button id="som" class="ligacao" type="button">Som: desligado</button></p>
+  </main>
+</body>
+</html>
