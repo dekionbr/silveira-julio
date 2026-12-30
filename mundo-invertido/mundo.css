@@ -10,7 +10,25 @@
 .play__note { margin: 20px auto 0; width: min(100%, 960px); color: var(--ink-dim); }
 .step__text a { color: var(--accent); }
 
+/* ---------- Diagrama ---------- */
+.diagram { margin: clamp(56px, 8vw, 110px) 0 clamp(40px, 5vw, 72px); padding: clamp(20px, 3vw, 44px); border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.diagram figcaption { margin-bottom: 28px; font: 400 11px/1.5 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram .diagram__tall { display: none; max-width: 400px; margin-inline: auto; }
+.dg-no rect { fill: var(--bg-2); stroke: var(--ink-mute); }
+.dg-forte rect { stroke: var(--accent); stroke-width: 2; }
+.dg-g { fill: none; stroke: var(--accent); stroke-dasharray: 6 6; }
+.dg-l { fill: none; stroke: var(--ink-dim); stroke-width: 1.5; }
+.dg-p { fill: var(--ink-dim); }
+.dg-t, .dg-s { text-anchor: middle; }
+.dg-t { font: 500 19px var(--f-body, Inter, sans-serif); fill: var(--ink); }
+.dg-s { font: 400 14px var(--f-body, Inter, sans-serif); fill: var(--ink-dim); }
+.dg-r { font: 400 13px var(--f-mono); fill: var(--ink-dim); }
+.dg-gt { font: 500 14px var(--f-mono); fill: var(--accent); }
+
 @media (max-width: 860px) {
   .mundo .hero__title { font-size: 17vw; }
   .play__frame { height: 560px; }
+  .diagram .diagram__wide { display: none; }
+  .diagram .diagram__tall { display: block; }
 }
